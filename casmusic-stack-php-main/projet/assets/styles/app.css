@@ -1,3 +1,64 @@
-body {
-    background-color: skyblue;
+/* ====== RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+/* ====== LAYOUT ====== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #e9ecef;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #007bff;      /* bleu */
+    color: #fff;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Main */
+main {
+    background: #ffffff;      /* blanc */
+    padding: 2rem;
+    max-width: 900px;
+    margin: 2rem auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer {
+    background: #343a40;      /* gris foncé */
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+/* ====== NAVIGATION ====== */
+nav {
+    margin-top: 1rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    background: #007bff;
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+nav a:hover {
+    background: #0056b3;
+}
+
+/* ====== COMPOSANTS ====== */
