@@ -17,23 +17,28 @@
 
     <body>
         <header>
-            <h1>La musique est bonne</h1>
-            <nav role="navigation">
-                <a href="{{ path(name = "app_home") }}">Accueil</a>
-                <a href="{{ path(name = "app_enseignements") }}">Enseignements</a>
-            </nav>
+            <img src="https://www.milleetunenotes.com/assets/school_logo_2-Csfx7vD2.png" alt="logo école" id="logo-ecole">
+            <div class="header-content">
+                <h1>La musique est bonne</h1>
+                <nav role="navigation">
+                    <a href="{{ path('app_home') }}">Accueil</a>
+                    <a href="{{ path('app_enseignements') }}">Enseignements</a>
+                </nav>
+            </div>
 
             {% block header %}{% endblock %}
         </header>
 
 
-        <main>
+
+    <main>
             {% block body %}{% endblock %}
         </main>
 
 
         <footer>
-            <p>Miam le pied de page</p>
+            <p>école de musique de Puilboreau, Mille et Une Notes</p>
+            <smal>Domaine Culturel de la Tourtillière 17138 Puilboreau</smal>
 
             {% block footer %}{% endblock %}
         </footer>

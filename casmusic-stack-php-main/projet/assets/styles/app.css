@@ -15,21 +15,22 @@ body {
 
 /* Header */
 header {
-    background: #007bff;      /* bleu */
+    display: flex;
+    align-items: center;       /* centre verticalement logo et texte */
+    justify-content: flex-start;
+    background: #e8983b;      /* bleu */
     color: #fff;
-    padding: 1rem;
-    text-align: center;
-    text-decoration: none;
+    padding: 1rem 2rem;
 }
 
-/* Main */
-main {
-    background: #ffffff;      /* blanc */
-    padding: 2rem;
-    max-width: 900px;
-    margin: 2rem auto;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+#logo-ecole {
+    width: 80px;               /* taille du logo */
+    margin-right: 1rem;        /* espace entre logo et contenu */
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;    /* titre au-dessus, nav en-dessous */
 }
 
 /* Footer */
@@ -52,8 +53,8 @@ nav {
 
 nav a {
     text-decoration: none;
-    color: white;
-    background: #007bff;
+    color: black;
+    background: white;
     padding: 0.5rem 1rem;
     margin: 0 0.5rem;
     border-radius: 4px;
@@ -61,7 +62,7 @@ nav a {
 }
 
 nav a:hover {
-    background: #0056b3;
+    background: #dadada;
 }
 
 /* ====== COMPOSANTS ====== */
