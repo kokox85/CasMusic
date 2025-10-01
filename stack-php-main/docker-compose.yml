@@ -5,11 +5,11 @@ services:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
-    container_name: iut-php
+    container_name: casmusic-php
     volumes:
       - "./:/var/www/html/"
   web:
-    container_name: iut-web
+    container_name: casmusic-web
     build:
       context: .
       dockerfile: docker/web/Dockerfile
@@ -20,7 +20,7 @@ services:
       - "./:/var/www/html/"
   pma:
     image: phpmyadmin/phpmyadmin
-    container_name: iut-pma
+    container_name: casmusic-pma
     environment:
       PMA_HOST: db
       PMA_PORT: 3306
@@ -32,12 +32,12 @@ services:
     build:
       context: .
       dockerfile: docker/db/Dockerfile
-    container_name: iut-db
+    container_name: casmusic-db
     ports:
       - "3307:3306" # mysql
     environment:
-      MYSQL_DATABASE: iut_symfony
-      MYSQL_USER: iut
-      MYSQL_PASSWORD: iut
-      MYSQL_ROOT_PASSWORD: iut
+      MYSQL_DATABASE: casmusic_symfony
+      MYSQL_USER: casmusic
+      MYSQL_PASSWORD: casmusic
+      MYSQL_ROOT_PASSWORD: casmusic
 
