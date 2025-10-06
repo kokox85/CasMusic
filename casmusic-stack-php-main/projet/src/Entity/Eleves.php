@@ -215,7 +215,7 @@ class Eleves
         return $this;
     }
 
-    public function getNumeroAssurance(): ?int
+    public function getNumeroAssurance(): ?string
     {
         return $this->numero_assurance;
     }

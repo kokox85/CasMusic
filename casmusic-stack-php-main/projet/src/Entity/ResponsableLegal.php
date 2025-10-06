@@ -16,7 +16,7 @@ class ResponsableLegal
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $nomÃ = null;
+    private ?string $nom = null;
 
     #[ORM\Column(length: 255)]
     private ?string $prenom = null;
@@ -46,14 +46,14 @@ class ResponsableLegal
         return $this->id;
     }
 
-    public function getNomÃ(): ?string
+    public function getNom(): ?string
     {
-        return $this->nomÃ;
+        return $this->nom;
     }
 
-    public function setNomÃ(string $nomÃ): static
+    public function setNom(string $nom): static
     {
-        $this->nomÃ = $nomÃ;
+        $this->nom = $nom;
 
         return $this;
     }
