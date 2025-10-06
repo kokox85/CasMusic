@@ -1,0 +1,126 @@
+# Diagramme de base de données - École de Musique
+
+## ASCII Diagram
+
+```
+┌─────────────────────────────────────────────────┐
+│                    ELEVE                        │
+├─────────────────────────────────────────────────┤
+│ PK  id : INT                                    │
+│     nom : VARCHAR(255)                          │
+│     prenom : VARCHAR(255)                       │
+│     date_naissance : DATE                       │
+│     mineur : BOOLEAN (auto-calculé)             │
+│     adresse_principale : VARCHAR(255)           │
+│     cycle_musical : VARCHAR(50)                 │
+│     telephone_portable : VARCHAR(20)            │
+│     telephone_domicile : VARCHAR(20)            │
+│     telephone_professionnel : VARCHAR(20)       │
+│     email : VARCHAR(255)                        │
+└─────────────────────────────────────────────────┘
+                        │
+                        │ 1
+                        │
+                        │ N
+                        ▼
+┌─────────────────────────────────────────────────┐
+│         LIEN_ELEVE_REPRESENTANT                 │
+├─────────────────────────────────────────────────┤
+│ PK  id : INT                                    │
+│ FK  eleve_id : INT                              │
+│ FK  representant_id : INT                       │
+│     type_responsable : VARCHAR(50)              │
+│     est_principal : BOOLEAN                     │
+│     date_creation : DATETIME                    │
+└─────────────────────────────────────────────────┘
+                        │
+                        │ N
+                        │
+                        │ 1
+                        ▼
+┌─────────────────────────────────────────────────┐
+│            RESPONSABLE_LEGAL                    │
+├─────────────────────────────────────────────────┤
+│ PK  id : INT                                    │
+│     nom : VARCHAR(255)                          │
+│     prenom : VARCHAR(255)                       │
+│     telephone_portable : VARCHAR(20)            │
+│     telephone_professionnel : VARCHAR(20)       │
+│     email : VARCHAR(255)                        │
+└─────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────┐
+│                    ELEVE                        │
+└─────────────────────────────────────────────────┘
+                        │
+                        │ 1
+                        │
+                        │ N
+                        ▼
+┌─────────────────────────────────────────────────┐
+│                 INSCRIPTION                     │
+├─────────────────────────────────────────────────┤
+│ PK  id : INT                                    │
+│ FK  eleve_id : INT                              │
+│     annee_scolaire : VARCHAR(20)                │
+│     date_inscription : DATETIME                 │
+│     statut : VARCHAR(20)                        │
+│     numero_contrat_assurance : VARCHAR(255)     │
+│     coefficient_familial : VARCHAR(20)          │
+│     discipline_souhaitee : VARCHAR(255)         │
+│     type_cours : TEXT                           │
+│     observations : TEXT                         │
+│     date_creation : DATETIME                    │
+└─────────────────────────────────────────────────┘
+```
+
+## Relations simplifiées
+
+1. **ELEVE ←→ RESPONSABLE_LEGAL** (Many-to-Many via LIEN_ELEVE_REPRESENTANT)
+   - Un élève peut avoir 0 à 2 responsables légaux
+   - Un responsable légal peut avoir plusieurs élèves
+
+2. **ELEVE → INSCRIPTION** (One-to-Many)
+   - Un élève peut avoir plusieurs inscriptions (historique)
+   - Une inscription appartient à un seul élève
+
+## Énumérations
+
+### inscription.statut
+- `en_attente` : En attente de validation
+- `validee` : Inscription validée
+- `refusee` : Inscription refusée
+
+### inscription.coefficient_familial
+- `coeff_1` : Coefficient 1
+- `coeff_2` : Coefficient 2
+- `coeff_3` : Coefficient 3
+
+### lien_eleve_representant.type_responsable
+- `responsable_legal_1` : Premier responsable
+- `responsable_legal_2` : Deuxième responsable
+
+### inscription.discipline_souhaitee
+- Eveil
+- Labo
+- Cursus supplémentaire
+- Loisirs
+- Parcours individuel
+
+## Index recommandés
+
+```sql
+-- Pour optimiser les recherches
+CREATE INDEX idx_eleve_nom ON eleve(nom, prenom);
+CREATE INDEX idx_inscription_annee ON inscription(annee_scolaire);
+CREATE INDEX idx_inscription_statut ON inscription(statut);
+CREATE INDEX idx_lien_principal ON lien_eleve_representant(est_principal);
+```
+
+## Contraintes
+
+1. Un élève mineur DOIT avoir au moins un responsable légal
+2. Un seul responsable peut être marqué comme principal par élève
+3. Une seule inscription active par année scolaire et par élève
+4. Le champ `mineur` est automatiquement calculé (< 18 ans)

@@ -1,0 +1,100 @@
+@startuml Base de données - École de Musique
+
+!define primary_key(x) <b><color:red>PK:</color> x</b>
+!define foreign_key(x) <color:blue>FK:</color> x
+!define unique(x) <color:green>U:</color> x
+
+entity "Eleve" as eleve {
+  primary_key(id) : INT
+  --
+  nom : VARCHAR(255)
+  prenom : VARCHAR(255)
+  date_naissance : DATE
+  mineur : BOOLEAN
+  adresse_principale : VARCHAR(255)
+  cycle_musical : VARCHAR(50) <<nullable>>
+  telephone_portable : VARCHAR(20) <<nullable>>
+  telephone_domicile : VARCHAR(20) <<nullable>>
+  telephone_professionnel : VARCHAR(20) <<nullable>>
+  email : VARCHAR(255) <<nullable>>
+}
+
+entity "ResponsableLegal" as responsable {
+  primary_key(id) : INT
+  --
+  nom : VARCHAR(255)
+  prenom : VARCHAR(255)
+  telephone_portable : VARCHAR(20)
+  telephone_professionnel : VARCHAR(20) <<nullable>>
+  email : VARCHAR(255)
+}
+
+entity "LienEleveRepresentant" as lien {
+  primary_key(id) : INT
+  --
+  foreign_key(eleve_id) : INT
+  foreign_key(representant_id) : INT
+  type_responsable : VARCHAR(50)
+  est_principal : BOOLEAN
+  date_creation : DATETIME
+}
+
+entity "Inscription" as inscription {
+  primary_key(id) : INT
+  --
+  foreign_key(eleve_id) : INT
+  annee_scolaire : VARCHAR(20)
+  date_inscription : DATETIME
+  statut : VARCHAR(20)
+  numero_contrat_assurance : VARCHAR(255) <<nullable>>
+  coefficient_familial : VARCHAR(20)
+  discipline_souhaitee : VARCHAR(255) <<nullable>>
+  type_cours : TEXT <<nullable>>
+  observations : TEXT <<nullable>>
+  date_creation : DATETIME
+}
+
+' Relations
+eleve ||--o{ lien : "a des représentants"
+responsable ||--o{ lien : "représente des élèves"
+eleve ||--o{ inscription : "a des inscriptions"
+
+note right of lien
+  **Table de liaison avec attributs**
+  - type_responsable : 
+    "responsable_legal_1"
+    "responsable_legal_2"
+  - est_principal : 
+    TRUE/FALSE
+end note
+
+note right of inscription
+  **Statuts possibles :**
+  - en_attente
+  - validee
+  - refusee
+  
+  **Coefficients familiaux :**
+  - coeff_1
+  - coeff_2
+  - coeff_3
+  
+  **Disciplines :**
+  - Eveil
+  - Labo
+  - Cursus supplémentaire
+  - Loisirs
+  - Parcours individuel
+end note
+
+note left of eleve
+  **Le statut mineur est calculé**
+  automatiquement depuis la 
+  date de naissance
+  
+  **Téléphones professionnels**
+  et email seulement pour 
+  les majeurs
+end note
+
+@enduml
