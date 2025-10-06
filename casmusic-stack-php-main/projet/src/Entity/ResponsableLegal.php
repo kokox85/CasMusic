@@ -21,24 +21,24 @@ class ResponsableLegal
     #[ORM\Column(length: 255)]
     private ?string $prenom = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $adresse = null;
+    #[ORM\Column(length: 20)]
+    private ?string $telephone_portable = null;
+
+    #[ORM\Column(length: 20, nullable: true)]
+    private ?string $telephone_professionnel = null;
 
     #[ORM\Column(length: 255)]
     private ?string $email = null;
 
-    #[ORM\Column]
-    private ?int $telephone = null;
-
     /**
-     * @var Collection<int, Eleves>
+     * @var Collection<int, LienEleveRepresentant>
      */
-    #[ORM\ManyToMany(targetEntity: Eleves::class, mappedBy: 'Lien_Eleve_Representant')]
-    private Collection $eleves;
+    #[ORM\OneToMany(targetEntity: LienEleveRepresentant::class, mappedBy: 'representant', orphanRemoval: true)]
+    private Collection $lienEleveRepresentants;
 
     public function __construct()
     {
-        $this->eleves = new ArrayCollection();
+        $this->lienEleveRepresentants = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -94,40 +94,55 @@ class ResponsableLegal
         return $this;
     }
 
-    public function getTelephone(): ?int
+    public function getTelephonePortable(): ?string
     {
-        return $this->telephone;
+        return $this->telephone_portable;
     }
 
-    public function setTelephone(int $telephone): static
+    public function setTelephonePortable(string $telephone_portable): static
     {
-        $this->telephone = $telephone;
+        $this->telephone_portable = $telephone_portable;
+
+        return $this;
+    }
+
+    public function getTelephoneProfessionnel(): ?string
+    {
+        return $this->telephone_professionnel;
+    }
+
+    public function setTelephoneProfessionnel(?string $telephone_professionnel): static
+    {
+        $this->telephone_professionnel = $telephone_professionnel;
 
         return $this;
     }
 
     /**
-     * @return Collection<int, Eleves>
+     * @return Collection<int, LienEleveRepresentant>
      */
-    public function getEleves(): Collection
+    public function getLienEleveRepresentants(): Collection
     {
-        return $this->eleves;
+        return $this->lienEleveRepresentants;
     }
 
-    public function addElefe(Eleves $elefe): static
+    public function addLienEleveRepresentant(LienEleveRepresentant $lienEleveRepresentant): static
     {
-        if (!$this->eleves->contains($elefe)) {
-            $this->eleves->add($elefe);
-            $elefe->addLienEleveRepresentant($this);
+        if (!$this->lienEleveRepresentants->contains($lienEleveRepresentant)) {
+            $this->lienEleveRepresentants->add($lienEleveRepresentant);
+            $lienEleveRepresentant->setRepresentant($this);
         }
 
         return $this;
     }
 
-    public function removeElefe(Eleves $elefe): static
+    public function removeLienEleveRepresentant(LienEleveRepresentant $lienEleveRepresentant): static
     {
-        if ($this->eleves->removeElement($elefe)) {
-            $elefe->removeLienEleveRepresentant($this);
+        if ($this->lienEleveRepresentants->removeElement($lienEleveRepresentant)) {
+            // set the owning side to null (unless already changed)
+            if ($lienEleveRepresentant->getRepresentant() === $this) {
+                $lienEleveRepresentant->setRepresentant(null);
+            }
         }
 
         return $this;
