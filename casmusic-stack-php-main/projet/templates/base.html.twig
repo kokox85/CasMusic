@@ -1,17 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
+
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <title>{% block title %}Cas musique{% endblock %}</title>
         {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('css/app.css') }}">
         {% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
+
+
+
     <body>
-        {% block body %}{% endblock %}
+        <header>
+            <img src="https://www.milleetunenotes.com/assets/school_logo_2-Csfx7vD2.png" alt="logo école" id="logo-ecole">
+            <div class="header-content">
+                <h1>La musique est bonne</h1>
+                <nav role="navigation">
+                    <a href="{{ path('app_home') }}">Accueil</a>
+                    <a href="{{ path('app_enseignements') }}">Enseignements</a>
+                </nav>
+            </div>
+
+            {% block header %}{% endblock %}
+        </header>
+
+
+
+    <main>
+            {% block body %}{% endblock %}
+        </main>
+
+
+        <footer>
+            <p>école de musique de Puilboreau, Mille et Une Notes</p>
+            <smal>
+                Domaine Culturel de la Tourtillière 17138 Puilboreau -
+                Téléphone : 05 46 68 86 21 - E-mail: ecoledemusiquepuilboreau@orange.fr
+            </smal>
+
+            {% block footer %}{% endblock %}
+        </footer>
+
+
+
     </body>
 </html>
