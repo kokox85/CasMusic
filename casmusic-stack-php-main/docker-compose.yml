@@ -7,7 +7,9 @@ services:
       dockerfile: docker/php/Dockerfile
     container_name: casmusic-php
     volumes:
-      - "./:/var/www/html/"
+      - "./:/var/www/html/:cached"
+      - symfony-var:/var/www/html/projet/var
+      - symfony-vendor:/var/www/html/projet/vendor
   web:
     container_name: casmusic-web
     build:
@@ -17,7 +19,9 @@ services:
       - "8888:80"
       - "8887:81"
     volumes:
-      - "./:/var/www/html/"
+      - "./:/var/www/html/:cached"
+      - symfony-var:/var/www/html/projet/var
+      - symfony-vendor:/var/www/html/projet/vendor
   pma:
     image: phpmyadmin/phpmyadmin
     container_name: casmusic-pma
@@ -40,4 +44,11 @@ services:
       MYSQL_USER: casmusic
       MYSQL_PASSWORD: casmusic
       MYSQL_ROOT_PASSWORD: casmusic
+    volumes:
+      - db-data:/var/lib/mysql
+
+volumes:
+  symfony-var:
+  symfony-vendor:
+  db-data:
 
