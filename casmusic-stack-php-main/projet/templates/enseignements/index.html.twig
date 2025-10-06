@@ -1,23 +1,95 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello CasmusicControllerController!{% endblock %}
+{% block title %}Enseignement{% endblock %}
 
 {% block body %}
     <style>
-        .contener1{
-            background-color: red;
+        .contener1 {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            background-color: #fff2ce;
         }
-        .sous-contener1{
+
+        .contener1 h1 {
+            text-align: center;
+            color: #ffffff;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.77);
+            font-weight: 700;
+        }
+
+        .sous-contener1 {
             display: flex;
             flex-direction: column;
-            align-content: center;
-            width: 100%;
+            align-items: center;
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
         }
-        .section1{
-            background-color: green;
-            margin: 1rem;
+
+        .section1 {
+            background: white;
+            border-radius: 20px;
+            display: flex;
             width: 100%;
-            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section1:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+
+
+        .gauche {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .gauche h2 {
+            font-size: 2.5rem;
+            color: #e8983b;
+            margin-bottom: 1.5rem;
+            text-transform: capitalize;
+            font-weight: 700;
+        }
+
+        .gauche p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .droite {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(90deg, #ffffff 0%, #e8983b 30%);
+            padding: 2rem;
+            padding-left: 1rem;
+        }
+
+        .section1 img {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section1:hover img {
+            transform: scale(1.05);
         }
     </style>
 
@@ -25,7 +97,8 @@
         <h1>Choisissez un enseignement :</h1>
         <div class="sous-contener1">
             <section class="section1">
-                <section class="gauche"><h2>éveil</h2>
+                <section class="gauche">
+                    <h2>éveil</h2>
                     <p>description</p>
                 </section>
                 <section class="droite">
@@ -33,12 +106,23 @@
                 </section>
             </section>
             <section class="section1">
+                <section class="gauche">
                 <h2>labo</h2>
                 <p>description</p>
+                </section>
+                <section class="droite">
+                <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
+                </section>
             </section>
             <section class="section1">
+                <section class="gauche">
                 <h2>parcours individuel</h2>
                 <p>description</p>
+                </section>
+                <section class="droite">
+                <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
+                </section>
+
             </section>
         </div>
 
