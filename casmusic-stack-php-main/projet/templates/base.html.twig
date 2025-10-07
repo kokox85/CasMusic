@@ -4,9 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Cas musique{% endblock %}</title>
-        {% block stylesheets %}
-            <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-        {% endblock %}
+        
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
