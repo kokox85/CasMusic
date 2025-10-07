@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ChoixAgeEnseignementController!{% endblock %}
+
+{% block body %}
+<style>
+    .contener1{
+        background-color: #0a53be;
+        text-align: center;
+
+    }
+    .sous-contener1{
+        background-color: red;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+    .gauche{
+        background-color: yellow;
+        margin: auto;
+
+    }
+    .droite{
+        background-color: green;
+        margin: auto;
+    }
+
+</style>
+<div class="contener1">
+    <h1>Choix de l'age</h1>
+    <div class="sous-contener1">
+        <section class="gauche">
+            <h2>Adulte</h2>
+            <p>+18</p>
+        </section>
+        <section class = "droite">
+            <h2>Enfant</h2>
+            <p>de 4 a 18</p>
+        </section>
+    </div>
+    {% endblock %}

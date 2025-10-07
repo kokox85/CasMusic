@@ -58,7 +58,6 @@
             font-size: 2.5rem;
             color: #e8983b;
             margin-bottom: 1.5rem;
-            text-transform: capitalize;
             font-weight: 700;
         }
 
@@ -180,11 +179,11 @@
         <div class="sous-contener1">
             <section class="section1">
                 <section class="gauche" data-controller="enseignements">
-                    <h2>éveil</h2>
+                    <h2>Éveil</h2>
                     <p>description</p>
                     <p id="p1"></p>
                     <input id="fbutton1" type="button" value="Voir +" onclick="voir_plus(1)">
-                    <a class="buttonPreinscr" href="">Préinscription</a>
+                    <a class="buttonPreinscr" href="{{ path('app_choix_age_enseignement') }}">Préinscription</a>
                 </section>
                 <section class="droite">
                 <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
@@ -192,11 +191,11 @@
             </section>
             <section class="section1">
                 <section class="gauche">
-                    <h2>labo</h2>
+                    <h2>Labo</h2>
                     <p>description</p>
                     <p id="p2"></p>
                     <input id="fbutton2" type="button" value="Voir +" onclick="voir_plus(2)">
-                    <a class="buttonPreinscr" href="">Préinscription</a>
+                    <a class="buttonPreinscr" href="{{ path('app_choix_age_enseignement') }}">Préinscription</a>
                 </section>
                 <section class="droite">
                 <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
@@ -204,11 +203,11 @@
             </section>
             <section class="section1">
                 <section class="gauche">
-                    <h2>parcours individuel</h2>
+                    <h2>Parcours individuel</h2>
                     <p>description</p>
                     <p id="p3"></p>
                     <input id="fbutton3" type="button" value="Voir +" onclick="voir_plus(3)">
-                    <a class="buttonPreinscr" href="">Préinscription</a>
+                    <a class="buttonPreinscr" href="{{ path('app_choix_age_enseignement') }}">Préinscription</a>
                 </section>
                 <section class="droite">
                 <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
