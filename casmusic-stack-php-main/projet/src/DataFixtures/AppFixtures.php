@@ -6,6 +6,7 @@ use App\Entity\Eleve;
 use App\Entity\ResponsableLegal;
 use App\Entity\LienEleveRepresentant;
 use App\Entity\Inscription;
+use app\Entity\Enseignement;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -297,6 +298,22 @@ class AppFixtures extends Fixture
         $inscription7->setTypeCours('Cursus supplémentaire');
         $inscription7->setObservations('Même famille que Lucas Dubois');
         $manager->persist($inscription7);
+
+        // ENSEIGNEMENT
+        $enseignement1 = new Enseignement();
+        $enseignement1->setNom("Éveil musical");
+        $enseignement1->setDescription("Cours collectif dès 4 ans pour découvrir la musique à travers le chant, le rythme et le jeu. Objectif : éveiller la curiosité et préparer à la pratique instrumentale.");
+        $manager->persist($enseignement1);
+
+        $enseignement2 = new Enseignement();
+        $enseignement2->setNom("Labo instrumental");
+        $enseignement2->setDescription("Atelier collectif dès 7 ans pour expérimenter plusieurs instruments avant de choisir celui à apprendre. Objectif : aider à l’orientation musicale.");
+        $manager->persist($enseignement2);
+
+        $enseignement3 = new Enseignement();
+        $enseignement3->setNom("Parcours individuel");
+        $enseignement3->setDescription("Cours individuel d’instrument pour enfants, ados ou adultes, complété par des ateliers collectifs. Objectif : apprentissage technique et expression musicale personnelle.");
+        $manager->persist($enseignement3);
 
         // Flush pour enregistrer toutes les données
         $manager->flush();
