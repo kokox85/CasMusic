@@ -19,12 +19,11 @@
             padding: 30px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
             text-align: center;
-            max-width: 600px;
             width: 100%;
         }
 
         .choice-title {
-            color: #8B4513;
+            color: #e8983b;
             margin-bottom: 30px;
             font-size: 24px;
         }
@@ -38,7 +37,7 @@
         .age-button {
             flex: 1;
             padding: 30px 20px;
-            border: 2px solid #8B4513;
+            border: 2px solid #e8983b;
             border-radius: 8px;
             background: white;
             cursor: pointer;
@@ -49,7 +48,7 @@
         }
 
         .age-button:hover {
-            background: #8B4513;
+            background: #e8983b;
             color: white;
             transform: translateY(-2px);
         }
@@ -84,17 +83,19 @@
 {% block body %}
     <div class="body-content">
         <div class="choice-box">
-            <h2 class="choice-title">Choisir de l'âge</h2>
+            <h2 class="choice-title">Choisissez ce que vous souhaitez :</h2>
 
             <div class="buttons-container">
                 <a href="{{ path('app_inscription_adulte') }}" class="age-button">
-                    <div class="button-title">Adulte</div>
-                    <div class="button-desc">+18</div>
+                    <div class="button-title">Je souhaite inscrire mon enfant</div>
+                    <br>
+                    <div class="button-desc">Les cours disponibles sont éveil et labo.</div>
                 </a>
 
                 <a href="{{ path('app_inscription_enfant') }}" class="age-button">
-                    <div class="button-title">Enfant</div>
-                    <div class="button-desc">4 à 18 ans</div>
+                    <div class="button-title">Je souhaite m'inscrire</div>
+                    <br>
+                    <div class="button-desc">Le cours disponible est le parcours individuel.</div>
                 </a>
             </div>
         </div>
