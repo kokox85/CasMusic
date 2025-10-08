@@ -1,43 +1,103 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ChoixAgeEnseignementController!{% endblock %}
+{% block title %}Choix de l'âge{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .body-content {
+            background: #F5DEB3;
+            min-height: 60vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .choice-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+        }
+
+        .choice-title {
+            color: #e8983b;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .age-button {
+            flex: 1;
+            padding: 30px 20px;
+            border: 2px solid #e8983b;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .age-button:hover {
+            background: #e8983b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .button-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .button-desc {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .age-button:hover .button-desc {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .buttons-container {
+                flex-direction: column;
+            }
+
+            .age-button {
+                padding: 20px;
+            }
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-<style>
-    .contener1{
-        background-color: #0a53be;
-        text-align: center;
+    <div class="body-content">
+        <div class="choice-box">
+            <h2 class="choice-title">Choisissez ce que vous souhaitez :</h2>
 
-    }
-    .sous-contener1{
-        background-color: red;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        height: 100%;
-    }
-    .gauche{
-        background-color: yellow;
-        margin: auto;
+            <div class="buttons-container">
+                <a href="{{ path('app_inscription_adulte') }}" class="age-button">
+                    <div class="button-title">Je souhaite inscrire mon enfant</div>
+                    <br>
+                    <div class="button-desc">Les cours disponibles sont éveil et labo.</div>
+                </a>
 
-    }
-    .droite{
-        background-color: green;
-        margin: auto;
-    }
-
-</style>
-<div class="contener1">
-    <h1>Choix de l'age</h1>
-    <div class="sous-contener1">
-        <section class="gauche">
-            <h2>Adulte</h2>
-            <p>+18</p>
-        </section>
-        <section class = "droite">
-            <h2>Enfant</h2>
-            <p>de 4 a 18</p>
-        </section>
+                <a href="{{ path('app_inscription_enfant') }}" class="age-button">
+                    <div class="button-title">Je souhaite m'inscrire</div>
+                    <br>
+                    <div class="button-desc">Le cours disponible est le parcours individuel.</div>
+                </a>
+            </div>
+        </div>
     </div>
-    {% endblock %}
+{% endblock %}
