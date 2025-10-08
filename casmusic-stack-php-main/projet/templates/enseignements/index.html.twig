@@ -51,13 +51,13 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+            max-width: 50%;
         }
 
         .gauche h2 {
             font-size: 2.5rem;
             color: #e8983b;
             margin-bottom: 1.5rem;
-            text-transform: capitalize;
             font-weight: 700;
         }
 
@@ -66,6 +66,9 @@
             color: #555;
             line-height: 1.8;
             margin: 0;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .droite {
@@ -91,7 +94,7 @@
         .section1:hover img {
             transform: scale(1.05);
         }
-        #fbutton1 {
+        #fbutton1, #fbutton2, #fbutton3 {
             background: linear-gradient(135deg, #e8983b 0%, #d17a2b 100%);
             color: white;
             border: none;
@@ -105,26 +108,23 @@
             margin-top: 15px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
         }
 
-        #fbutton1:hover {
+        #fbutton1:hover, #fbutton2:hover, #fbutton3:hover {
             background: linear-gradient(135deg, #d17a2b 0%, #b8651f 100%);
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(232, 152, 59, 0.4);
         }
 
-        #fbutton1:active {
+        #fbutton1:active, #fbutton2:active, #fbutton3:active {
             transform: translateY(0);
             box-shadow: 0 2px 10px rgba(232, 152, 59, 0.3);
         }
 
         /* Animation pour le changement de texte */
-        #fbutton1 {
-            position: relative;
-            overflow: hidden;
-        }
-
-        #fbutton1::before {
+        #fbutton1::before, #fbutton2::before, #fbutton3::before {
             content: '';
             position: absolute;
             top: 0;
@@ -135,9 +135,43 @@
             transition: left 0.5s;
         }
 
-        #fbutton1:hover::before {
+        #fbutton1:hover::before, #fbutton2:hover::before, #fbutton3:hover::before {
             left: 100%;
         }
+
+
+        .buttonPreinscr{
+            background: linear-gradient(135deg, #e8983b 0%, #d17a2b 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(232, 152, 59, 0.3);
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            text-decoration-line: none;
+        }
+
+        .buttonPreinscr:hover {
+            background: linear-gradient(135deg, #d17a2b 0%, #b8651f 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 152, 59, 0.4);
+        }
+
+        .buttonPreinscr:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(232, 152, 59, 0.3);
+        }
+
+
     </style>
 
     <div class="contener1">
@@ -145,10 +179,10 @@
         <div class="sous-contener1">
             <section class="section1">
                 <section class="gauche" data-controller="enseignements">
-                    <h2>éveil</h2>
+                    <h2>Éveil</h2>
                     <p>description</p>
                     <p id="p1"></p>
-                    <input id="fbutton1" type="button" value="Voir +" onclick="voir_plus('1', texteComplet)">
+                    <input id="fbutton1" type="button" value="Voir +" onclick="voir_plus(1)">
                 </section>
                 <section class="droite">
                 <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
@@ -156,10 +190,10 @@
             </section>
             <section class="section1">
                 <section class="gauche">
-                    <h2>labo</h2>
+                    <h2>Labo</h2>
                     <p>description</p>
-                    <p id="p1"></p>
-                    <input id="fbutton1" type="button" value="Voir +" onclick="voir_plus('1', texteComplet)">
+                    <p id="p2"></p>
+                    <input id="fbutton2" type="button" value="Voir +" onclick="voir_plus(2)">
                 </section>
                 <section class="droite">
                 <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
@@ -167,16 +201,19 @@
             </section>
             <section class="section1">
                 <section class="gauche">
-                    <h2>parcours individuel</h2>
+                    <h2>Parcours individuel</h2>
                     <p>description</p>
-                    <p id="p1"></p>
-                    <input id="fbutton1" type="button" value="Voir +" onclick="voir_plus('1', texteComplet)">
+                    <p id="p3"></p>
+                    <input id="fbutton3" type="button" value="Voir +" onclick="voir_plus(3)">
                 </section>
                 <section class="droite">
                 <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
                 </section>
 
+
             </section>
+            <a class="buttonPreinscr" href="{{ path('app_choix_age_enseignement') }}">Préinscription</a>
+
         </div>
 
     </div>
