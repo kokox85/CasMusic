@@ -4,9 +4,9 @@ console.log('JavaScript pour les enseignements chargé !');
 //toutes les description
 
 window.texte = [
-    "le texte 1 dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-    "le texte 2 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
-    "le texte 3 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"
+    "Cours collectif dès 4 ans pour découvrir la musique à travers le chant, le rythme et le jeu. Objectif : éveiller la curiosité et préparer à la pratique instrumentale.",
+    "Atelier collectif dès 7 ans pour expérimenter plusieurs instruments avant de choisir celui à apprendre. Objectif : aider à l’orientation musicale.",
+    "Cours individuel d’instrument pour enfants, ados ou adultes, complété par des ateliers collectifs. Objectif : apprentissage technique et expression musicale personnelle."
 ];
 
 
@@ -39,13 +39,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const elementP2 = document.getElementById("p2");
     const elementP3 = document.getElementById("p3");
     if (elementP1) {
-        elementP1.innerHTML = window.texte[0].substring(0, 20) + "...";
+        elementP1.innerHTML = window.texte[0].substring(0, 30) + "...";
     }
     if (elementP2) {
-        elementP2.innerHTML = window.texte[1].substring(0, 20) + "...";
+        elementP2.innerHTML = window.texte[1].substring(0, 30) + "...";
     }
     if (elementP3) {
-        elementP3.innerHTML = window.texte[2].substring(0, 20) + "...";
+        elementP3.innerHTML = window.texte[2].substring(0, 30) + "...";
     }
 
     // Vos autres interactions
