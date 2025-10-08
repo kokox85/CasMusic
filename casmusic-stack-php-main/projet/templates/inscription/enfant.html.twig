@@ -1,0 +1,285 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription Enfant{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .body-content {
+            background: #F5DEB3;
+            padding: 30px 20px;
+            min-height: 80vh;
+        }
+
+        .form-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .school-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-section {
+            margin: 25px 0;
+            padding: 20px;
+            border: 1px solid #e8983b;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-half {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .table-form {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .table-form th {
+            background: #e8983b;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .table-form td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .coeff-grid {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .coeff-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e8983b;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .coeff-btn.selected {
+            background: #e8983b;
+            color: white;
+        }
+
+        .submit-btn {
+            background: #e8983b;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 30px auto 0;
+        }
+
+        .submit-btn:hover {
+            background: #d17a2b;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .coeff-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="body-content">
+        <div class="form-box">
+            <h1 class="form-title">INSCRIPTION 2025-2026</h1>
+            <div class="school-info">
+                École de musique de Puliborean, Mille et une Notes<br>
+                Dimanche Culturel de la Tournière (TNS) Puliborean
+            </div>
+
+            <form id="inscriptionForm">
+                <!-- Famille déjà inscrite -->
+                <div style="margin: 15px 0;">
+                    <label style="display: inline-flex; align-items: center; gap: 8px;">
+                        <input type="checkbox">
+                        Si un membre de votre famille est déjà inscrit, cocher ici
+                    </label>
+                </div>
+
+                <!-- Élève mineur -->
+                <div class="form-section">
+                    <div class="section-title">Élève mineur</div>
+
+                    <div class="form-row">
+                        <div class="form-half">
+                            <label>Nom :</label>
+                            <input type="text" class="input-field" placeholder="Nom">
+                        </div>
+                        <div class="form-half">
+                            <label>Prénom :</label>
+                            <input type="text" class="input-field" placeholder="Prénom">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-half">
+                            <label for="dateNaissance">Date de naissance :</label>
+                            <input type="text" id="dateNaissance" class="input-field" placeholder="jj/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}">
+                        </div>
+                        <div class="form-half">
+                            <label>Lieu de naissance :</label>
+                            <input type="text" class="input-field" placeholder="Lieu de naissance">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Représentants légaux -->
+                <div class="form-section">
+                    <div class="section-title">Représentants légaux</div>
+
+                    <table class="table-form">
+                        <tr>
+                            <th>RESPONSABLE 1</th>
+                            <th>RESPONSABLE 2</th>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="input-field" placeholder="Nom"></td>
+                            <td><input type="text" class="input-field" placeholder="Nom"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="input-field" placeholder="Prénom"></td>
+                            <td><input type="text" class="input-field" placeholder="Prénom"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="tel" class="input-field" placeholder="Tél portable"></td>
+                            <td><input type="tel" class="input-field" placeholder="Tél portable"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="tel" class="input-field" placeholder="Tél professionnel"></td>
+                            <td><input type="tel" class="input-field" placeholder="Tél professionnel"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="email" class="input-field" placeholder="E-mail"></td>
+                            <td><input type="email" class="input-field" placeholder="E-mail"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Assurance et coefficient -->
+                <div class="form-section">
+                    <div>
+                        <label>N° contrat assurance :</label>
+                        <input type="text" class="input-field" placeholder="Numéro de contrat">
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <label>Coefficient familial</label>
+                        <div class="coeff-grid">
+                            <div class="coeff-btn" onclick="selectCoeff(this)">Coeff 1</div>
+                            <div class="coeff-btn" onclick="selectCoeff(this)">Coeff 2</div>
+                            <div class="coeff-btn" onclick="selectCoeff(this)">Coeff 3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discipline -->
+                <div class="form-section">
+                    <div class="section-title">Discipline souhaitée</div>
+
+                    <div>
+                        <label>PARCOURS ÉVEIL :</label>
+                        <input type="text" class="input-field" placeholder="Parcours éveil">
+                    </div>
+
+                    <div style="margin-top: 15px;">
+                        <label>PARCOURS LABO :</label>
+                        <input type="text" class="input-field" placeholder="Parcours labo">
+                    </div>
+                </div>
+
+                <!-- Signature -->
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e8983b;">
+                    <div class="form-row">
+                        <div class="form-half">
+                            <label>Fait à :</label>
+                            <input type="text" class="input-field" placeholder="Lieu">
+                        </div>
+                        <div class="form-half">
+                            <label for="approuveLe">Lu et approuvé le :</label>
+                            <input type="text" id="approuveLe" class="input-field" placeholder="jj/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}">
+                        </div>
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <label>Signature :</label>
+                        <div style="border-bottom: 1px dashed #333; padding: 30px 0;"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Soumettre</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function selectCoeff(btn) {
+            document.querySelectorAll('.coeff-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        document.getElementById('inscriptionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Inscription envoyée !');
+        });
+    </script>
+{% endblock %}
