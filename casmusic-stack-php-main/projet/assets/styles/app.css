@@ -1,3 +1,68 @@
-body {
-    background-color: skyblue;
+/* ====== RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+/* ====== LAYOUT ====== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #e9ecef;
+    color: #333;
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;       /* centre verticalement logo et texte */
+    justify-content: flex-start;
+    background: #e8983b;      /* bleu */
+    color: #fff;
+    padding: 1rem 2rem;
+}
+
+#logo-ecole {
+    width: 80px;               /* taille du logo */
+    margin-right: 1rem;        /* espace entre logo et contenu */
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;    /* titre au-dessus, nav en-dessous */
+}
+
+/* Footer */
+footer {
+    background: #343a40;      /* gris foncé */
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ====== NAVIGATION ====== */
+nav {
+    margin-top: 1rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    background: white;
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+nav a:hover {
+    background: #dadada;
+}
+
+/* ====== COMPOSANTS ====== */

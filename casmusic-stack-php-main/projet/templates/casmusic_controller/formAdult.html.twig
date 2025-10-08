@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">Inscription Adulte</h2>
+        <form method="post" class="row g-3">
+            {{ form_start(form) }}
+                <div class="bg-warning p-2 mb-3 rounded"><strong>Élève majeur</strong></div>
+                {{ form_row(form.eleve.nom, {'attr': {'class': 'form-control', 'placeholder': 'Nom'}}) }}
+                {{ form_row(form.eleve.prenom, {'attr': {'class': 'form-control', 'placeholder': 'Prénom'}}) }}
+                {{ form_row(form.eleve.date_naissance, {'attr': {'class': 'form-control'}}) }}
+                {{ form_row(form.eleve.cycle_musical) }}
+                {{ form_row(form.eleve.adresse_principale, {'attr': {'class': 'form-control', 'placeholder': 'Adresse'}}) }}
+                {{ form_row(form.eleve.email, {'attr': {'class': 'form-control', 'placeholder': 'Email'}}) }}
+                {{ form_row(form.eleve.telephone_portable, {'attr': {'class': 'form-control', 'placeholder': 'Téléphone portable'}}) }}
+                {{ form_row(form.eleve.telephone_domicile, {'attr': {'class': 'form-control', 'placeholder': 'Téléphone domicile'}}) }}
+                {{ form_row(form.eleve.telephone_professionnel, {'attr': {'class': 'form-control', 'placeholder': 'Téléphone professionnel'}}) }}
+
+                <div class="bg-warning p-2 mb-3 rounded"><strong>Informations complémentaires</strong></div>
+                {{ form_row(form.type_cours) }}
+                {{ form_row(form.numero_contrat_assurance, {'attr': {'class': 'form-control'}}) }}
+                {{ form_row(form.coefficient_familial, {'attr': {'class': 'form-control'}}) }}
+                {{ form_row(form.discipline_souhaitee, {'attr': {'class': 'form-control'}}) }}
+                {{ form_row(form.observations, {'attr': {'class': 'form-control'}}) }}
+
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary">Valider</button>
+                </div>
+            {{ form_end(form) }}
+        </form>
+    </div>
+</div>
+{% endblock %}
