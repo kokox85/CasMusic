@@ -173,45 +173,31 @@
 
 
     </style>
+    <script>
+        window.texte = [
+            {% for enseignement in enseignements %}
+            "{{ enseignement.description|e('js') }}"{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ];
+    </script>
 
     <div class="contener1">
-        <h1>Choisissez un enseignement :</h1>
+        <h1>Voici un enseignement :</h1>
         <div class="sous-contener1">
-            <section class="section1">
-                <section class="gauche" data-controller="enseignements">
-                    <h2>Éveil</h2>
-                    <p>description</p>
-                    <p id="p1"></p>
-                    <input id="fbutton1" type="button" value="Voir +" onclick="voir_plus(1)">
-                </section>
-                <section class="droite">
-                <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
-                </section>
-            </section>
-            <section class="section1">
-                <section class="gauche">
-                    <h2>Labo</h2>
-                    <p>description</p>
-                    <p id="p2"></p>
-                    <input id="fbutton2" type="button" value="Voir +" onclick="voir_plus(2)">
-                </section>
-                <section class="droite">
-                <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
-                </section>
-            </section>
-            <section class="section1">
-                <section class="gauche">
-                    <h2>Parcours individuel</h2>
-                    <p>description</p>
-                    <p id="p3"></p>
-                    <input id="fbutton3" type="button" value="Voir +" onclick="voir_plus(3)">
-                </section>
-                <section class="droite">
-                <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant enfant de 4 a 7 ans entrain de jours des instrument">
-                </section>
+            {% for enseignement in enseignements %}
+                <section class="section1">
+                    <section class="gauche" data-controller="enseignements">
+                        <h2>{{ enseignement.nom }}</h2>
+                        <p>Description :</p>
+                        <p id="p{{ loop.index }}"></p>
+                        <input id="fbutton{{ loop.index }}" type="button" value="Voir +" onclick="voir_plus({{ loop.index }})">
+                    </section>
 
-
-            </section>
+                    <section class="droite">
+                        <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant un élève en cours de musique">
+                    </section>
+                </section>
+            {% endfor %}
             <a class="buttonPreinscr" href="{{ path('app_choix_age_enseignement') }}">Préinscription</a>
 
         </div>
