@@ -182,14 +182,14 @@
     </script>
 
     <div class="contener1">
-        <h1>Voici un enseignement :</h1>
+        <h1>Voici les enseignements disponibles :</h1>
         <div class="sous-contener1">
             {% for enseignement in enseignements %}
                 <section class="section1">
                     <section class="gauche" data-controller="enseignements">
                         <h2>{{ enseignement.nom }}</h2>
                         <p>Description :</p>
-                        <p id="p{{ loop.index }}"></p>
+                        <p id="p{{ loop.index }}">{{ enseignement.description[:30] }}...</p>
                         <input id="fbutton{{ loop.index }}" type="button" value="Voir +" onclick="voir_plus({{ loop.index }})">
                     </section>
 
