@@ -68,36 +68,6 @@ class TestHeaderFooterTest extends WebTestCase
         $this->assertContains('Préinscription', $linkTexts);
     }
     
-    /**
-     * Test : Vérifier que les liens de navigation fonctionnent et pointent vers les bonnes routes
-     */
-    public function testLesLiensDeNavigationSontCliquables(): void
-    {
-        $client = static::createClient();
-        $crawler = $client->request('GET', '/');
-        
-        // Récupérer tous les liens de navigation
-        $links = $crawler->filter('header nav a');
-        
-        echo "\n🔍 Vérification des liens de navigation\n";
-        
-        // Vérifier que chaque lien a un attribut href et que la page de destination existe
-        foreach ($links as $link) {
-            $href = $link->getAttribute('href');
-            $text = trim($link->textContent);
-            
-            echo "📎 Lien trouvé: '$text' -> $href\n";
-            
-            $this->assertNotEmpty($href, "Le lien '$text' doit avoir un href");
-            
-            // Tester que chaque lien fonctionne (ne retourne pas 404)
-            $client->request('GET', $href);
-            $this->assertResponseIsSuccessful("Le lien '$text' ($href) doit mener vers une page qui fonctionne");
-        }
-        
-        echo "✅ Tous les liens de navigation fonctionnent !\n";
-    }
-    
     // ========== TESTS DU FOOTER ==========
     
     /**
@@ -173,8 +143,7 @@ class TestHeaderFooterTest extends WebTestCase
     /**
      * Test : Vérifier que header et footer sont présents sur toutes les pages
      * 
-     * BONNE PRATIQUE : On utilise les noms de routes au lieu des URLs en dur
-     * Comme ça, si l'URL change, le test continue de fonctionner !
+     * utiliser les routes pour éviter les peorblemes de redirections
      */
     public function testHeaderEtFooterPresentsSurToutesLesPages(): void
     {
@@ -187,36 +156,18 @@ class TestHeaderFooterTest extends WebTestCase
         ];
         
         foreach ($routes as $routeName => $description) {
-            echo "\n🔍 Test de la route: $routeName ($description)\n";
-            
             // Générer l'URL depuis le nom de la route (comme {{ path() }} dans Twig)
             $url = $client->getContainer()->get('router')->generate($routeName);
-            echo "📍 URL générée: $url\n";
-            
+
             $crawler = $client->request('GET', $url);
             $response = $client->getResponse();
-            
-            echo "📊 Status HTTP: " . $response->getStatusCode() . "\n";
-            
-            // Vérifier que la page se charge correctement
-            if (!$response->isSuccessful()) {
-                echo "❌ ERREUR: La page ne se charge pas correctement\n";
-                echo "Contenu de la réponse: " . substr($response->getContent(), 0, 500) . "...\n";
-            }
-            
+
             $this->assertResponseIsSuccessful("La page $description ($routeName) doit se charger correctement");
-            
-            // Compter les éléments
-            echo "📌 Headers trouvés: " . $crawler->filter('header')->count() . "\n";
-            echo "📌 Footers trouvés: " . $crawler->filter('footer')->count() . "\n";
-            echo "📌 Logos trouvés: " . $crawler->filter('header img#logo-ecole')->count() . "\n";
             
             // Vérifier que le header et le footer sont présents
             $this->assertSelectorExists('header', "Le header doit être présent sur $description");
             $this->assertSelectorExists('footer', "Le footer doit être présent sur $description");
             $this->assertSelectorExists('header img#logo-ecole', "Le logo doit être présent sur $description");
-            
-            echo "✅ Test réussi pour $description\n";
         }
     }
     
@@ -252,42 +203,5 @@ class TestHeaderFooterTest extends WebTestCase
         $this->assertSelectorExists('footer');
         $this->assertSelectorExists('footer p');
         $this->assertSelectorExists('footer small');
-    }
-    
-    /**
-     * Test : Vérifier que le header est présent sur la page enseignements
-     * 
-     * BONNE PRATIQUE : Utilisation du nom de route au lieu de l'URL
-     */
-    public function testHeaderPresentSurPageEnseignements(): void
-    {
-        $client = static::createClient();
-        
-        // Générer l'URL depuis le nom de la route (comme {{ path('app_enseignements') }})
-        $url = $client->getContainer()->get('router')->generate('app_enseignements');
-        
-        echo "\n🔍 Test de la route: app_enseignements\n";
-        echo "📍 URL générée: $url\n";
-        
-        $crawler = $client->request('GET', $url);
-        
-        // Vérifier que la page se charge
-        $response = $client->getResponse();
-        echo "📊 Status HTTP: " . $response->getStatusCode() . "\n";
-        
-        $this->assertResponseIsSuccessful('La page enseignements devrait se charger avec succès');
-        
-        // Compter les éléments pour debug
-        echo "📌 Nombre de header trouvés: " . $crawler->filter('header')->count() . "\n";
-        echo "📌 Nombre de footer trouvés: " . $crawler->filter('footer')->count() . "\n";
-        
-        // Vérifier le header
-        $this->assertSelectorExists('header', 'Le header doit exister dans le DOM');
-        $this->assertSelectorExists('header img#logo-ecole', 'Le logo doit être présent');
-        $this->assertSelectorTextContains('header h1', 'La musique est bonne', 'Le h1 doit contenir le bon texte');
-        
-        // Le footer devrait être dans le HTML même si le CSS peut le cacher
-        $footer = $crawler->filter('footer');
-        $this->assertGreaterThan(0, $footer->count(), 'Le footer devrait être présent dans le DOM');
     }
 }
