@@ -20,7 +20,7 @@ class EleveType extends AbstractType
             ->add('nom', TextType::class,['label' => 'Nom', 'required' => true])
             ->add('prenom', TextType::class,['label' => 'Prenom', 'required' => true])
             ->add('date_naissance', \Symfony\Component\Form\Extension\Core\Type\DateType::class, [
-                'years' => range(1930, date('Y')-18 ), // Adulte: au moins 18 ans
+                'years' => range(1920, date('Y') - 18), // Adulte: au moins 18 ans
                 'label' => 'Date de naissance',
                 'widget' => 'choice',
                 'format' => 'dd/MM/yyyy',
