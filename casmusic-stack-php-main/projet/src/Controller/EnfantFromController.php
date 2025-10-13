@@ -66,7 +66,7 @@ class EnfantFromController extends AbstractController
         }
 
         // 🔟 Affichage du formulaire
-        return $this->render('casmusic_controller/formEnfant.html.twig', [
+        return $this->render('casmusic_controller/formAdult.html.twig', [
             'form' => $form->createView(),
         ]);
     }

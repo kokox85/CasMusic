@@ -115,7 +115,7 @@ class EleveMineurType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => \App\Entity\Eleve::class, // 👈 Très important
+            'data_class' => \App\Entity\Eleve::class,
         ]);
     }
 }

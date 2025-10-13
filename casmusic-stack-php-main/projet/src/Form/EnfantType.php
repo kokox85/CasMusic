@@ -20,9 +20,10 @@ class EnfantType extends AbstractType
             // ->add('annee_scolaire')
             // ->add('date_inscription')
             // ->add('statut')
-             ->add('eleve', \App\Form\EleveMineurType::class)
-                ->add('numero_contrat_assurance')
-                ->add('coefficient_familial')
+            ->add('eleve', EleveMineurType::class)
+            ->add('responsableLegal', ResponsableLegalType::class)
+            ->add('numero_contrat_assurance')
+            ->add('coefficient_familial');
 //                ->add('discipline_souhaitee')
 //                ->add('type_cours', ChoiceType::class, [
 //                    'choices'  => [
@@ -33,7 +34,6 @@ class EnfantType extends AbstractType
 //                    'label' => 'Type de cours',
 //                ])
 //                ->add('observations')
-                ->add('responsableLegal', ResponsableLegalType::class);
             // ->add('date_creation')
 
     }

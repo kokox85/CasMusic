@@ -37,7 +37,7 @@ class Inscription
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $discipline_souhaitee = null;
 
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[ORM\Column(type: Types::TEXT, nullable: false)]
     private ?string $type_cours = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -46,11 +46,11 @@ class Inscription
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $date_creation = null;
 
-    #[ORM\ManyToOne(inversedBy: 'inscriptions')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\ManyToOne(targetEntity: Eleve::class, cascade: ['persist'])]
     private ?Eleve $eleve = null;
-    #[ORM\ManyToOne(targetEntity: ResponsableLegal::class)]
-    private $responsableLegal;
+
+    #[ORM\ManyToOne(targetEntity: ResponsableLegal::class, cascade: ['persist'])]
+    private ?ResponsableLegal $responsableLegal = null;
 
     public function getResponsableLegal(): ?ResponsableLegal
     {
