@@ -1,36 +1,272 @@
 {% extends 'base.html.twig' %}
 
+{% block stylesheets %}
+    <style>
+        /* Formulaire principal */
+        .eleve1 {
+            margin: 2rem auto 4rem auto; /* Ajout de marge en bas pour éviter le footer */
+            max-width: 700px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 2rem;
+        }
+
+        .eleve1 h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Sections du formulaire */
+        .form-section1, .form-section2, .form-section3, .form-section4, .form-section5 {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #e8983b;
+            border-radius: 8px;
+            background: #f9f5ef;
+        }
+
+        /* Titres section 1 */
+        .form-section1 h4 {
+            background: #d68534;
+            color: #fff;
+            padding: 0.7rem;
+            border-radius: 8px;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            text-align: center;
+        }
+
+        /* Titres section 2 */
+        .form-section2 h4 {
+            background: #e8983b;
+            color: #fff;
+            padding: 0.7rem;
+            border-radius: 8px;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            text-align: center;
+        }
+
+        /* Titres section 3 */
+        .form-section3 h4 {
+            background: #f0a755;
+            color: #fff;
+            padding: 0.7rem;
+            border-radius: 8px;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            text-align: center;
+        }
+
+        /* Titres section 4 */
+        .form-section4 h4 {
+            background: #d68534;
+            color: #fff;
+            padding: 0.7rem;
+            border-radius: 8px;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            text-align: center;
+        }
+
+        /* Titres section 5 */
+        .form-section5 h4 {
+            background: #e8983b;
+            color: #fff;
+            padding: 0.7rem;
+            border-radius: 8px;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            text-align: center;
+        }
+
+        /* Labels et inputs en ligne */
+        .form-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-weight: bold;
+            min-width: 180px;
+            flex-shrink: 0;
+        }
+
+        input, select, textarea {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #e8983b;
+        }
+
+        /* Champs invalides */
+        input.is-invalid, 
+        select.is-invalid, 
+        textarea.is-invalid {
+            border-color: #d32f2f !important;
+            background-color: #fff5f5 !important;
+        }
+
+        /* Messages d'erreur Symfony */
+        .form-group ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 0 0;
+            flex-basis: 100%;
+            width: 100%;
+        }
+
+        .form-group ul li {
+            color: #d32f2f;
+            font-size: 0.875rem;
+            background: #ffebee;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            margin-top: 0.25rem;
+            border-left: 3px solid #d32f2f;
+        }
+
+        /* Bouton */
+        .btn-submit {
+            padding: 0.7rem 2rem;
+            background: #e8983b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background: #d68534;
+        }
+    </style>
+{% endblock %}
+
 {% block title %}Accueil{% endblock %}
 
 {% block body %}
-<div class="container mt-5 d-flex justify-content-center">
-    <div class="col-md-8">
-        <h2 class="text-center mb-4">Inscription Adulte</h2>
-        <form method="post" class="row g-3">
-            {{ form_start(form) }}
-                <div class="bg-warning p-2 mb-3 rounded"><strong>Élève majeur</strong></div>
-                {{ form_row(form.eleve.nom, {'attr': {'class': 'form-control', 'placeholder': 'Nom'}}) }}
-                {{ form_row(form.eleve.prenom, {'attr': {'class': 'form-control', 'placeholder': 'Prénom'}}) }}
-                {{ form_row(form.eleve.date_naissance, {'attr': {'class': 'form-control'}}) }}
-                {{ form_row(form.eleve.cycle_musical) }}
-                {{ form_row(form.eleve.adresse_principale, {'attr': {'class': 'form-control', 'placeholder': 'Adresse'}}) }}
-                {{ form_row(form.eleve.email, {'attr': {'class': 'form-control', 'placeholder': 'Email'}}) }}
-                {{ form_row(form.eleve.telephone_portable, {'attr': {'class': 'form-control', 'placeholder': 'Téléphone portable'}}) }}
-                {{ form_row(form.eleve.telephone_domicile, {'attr': {'class': 'form-control', 'placeholder': 'Téléphone domicile'}}) }}
-                {{ form_row(form.eleve.telephone_professionnel, {'attr': {'class': 'form-control', 'placeholder': 'Téléphone professionnel'}}) }}
+    {{ form_start(form, {'attr': {'class': 'custom-form'}}) }}
+    {{ form_errors(form) }}
+    <div class="eleve1">
+        <h2>Inscription Adulte</h2>
 
-                <div class="bg-warning p-2 mb-3 rounded"><strong>Informations complémentaires</strong></div>
-                {{ form_row(form.type_cours) }}
-                {{ form_row(form.numero_contrat_assurance, {'attr': {'class': 'form-control'}}) }}
-                {{ form_row(form.coefficient_familial, {'attr': {'class': 'form-control'}}) }}
-                {{ form_row(form.discipline_souhaitee, {'attr': {'class': 'form-control'}}) }}
-                {{ form_row(form.observations, {'attr': {'class': 'form-control'}}) }}
+        <div class="form-section1">
+            <h4>Identité</h4>
+            <div class="form-group">
+                {{ form_label(form.eleve.nom) }}
+                {{ form_widget(form.eleve.nom) }}
+                {{ form_errors(form.eleve.nom) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.eleve.prenom) }}
+                {{ form_widget(form.eleve.prenom) }}
+                {{ form_errors(form.eleve.prenom) }}
+            </div>
+        </div>
 
-                <div class="d-flex justify-content-end mt-4">
-                    <button type="submit" class="btn btn-primary">Valider</button>
-                </div>
-            {{ form_end(form) }}
-        </form>
+        <div class="form-section2">
+            <h4>Informations générales</h4>
+            <div class="form-group">
+                {{ form_label(form.eleve.date_naissance) }}
+                {{ form_widget(form.eleve.date_naissance) }}
+                {{ form_errors(form.eleve.date_naissance) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.eleve.adresse_principale) }}
+                {{ form_widget(form.eleve.adresse_principale) }}
+                {{ form_errors(form.eleve.adresse_principale) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.eleve.email) }}
+                {{ form_widget(form.eleve.email, {
+                    'attr': {
+                        'class': form.eleve.email.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
+                {{ form_errors(form.eleve.email) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.eleve.cycle_musical) }}
+                {{ form_widget(form.eleve.cycle_musical) }}
+                {{ form_errors(form.eleve.cycle_musical) }}
+            </div>
+        </div>
+
+        <div class="form-section3">
+            <h4>Téléphones</h4>
+            <div class="form-group">
+                {{ form_label(form.eleve.telephone_portable) }}
+                {{ form_widget(form.eleve.telephone_portable, {
+                    'attr': {
+                        'class': form.eleve.telephone_portable.vars.errors|length > 0 ? 'is-invalid' : '',
+                        'placeholder': '0612345678'
+                    }
+                }) }}
+                {{ form_errors(form.eleve.telephone_portable) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.eleve.telephone_domicile) }}
+                {{ form_widget(form.eleve.telephone_domicile, {
+                    'attr': {
+                        'class': form.eleve.telephone_domicile.vars.errors|length > 0 ? 'is-invalid' : '',
+                        'placeholder': '0123456789'
+                    }
+                }) }}
+                {{ form_errors(form.eleve.telephone_domicile) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.eleve.telephone_professionnel) }}
+                {{ form_widget(form.eleve.telephone_professionnel, {
+                    'attr': {
+                        'class': form.eleve.telephone_professionnel.vars.errors|length > 0 ? 'is-invalid' : '',
+                        'placeholder': '0123456789'
+                    }
+                }) }}
+                {{ form_errors(form.eleve.telephone_professionnel) }}
+            </div>
+        </div>
+
+        <div class="form-section4">
+            <h4>Assurance</h4>
+            <div class="form-group">
+                {{ form_label(form.numero_contrat_assurance) }}
+                {{ form_widget(form.numero_contrat_assurance) }}
+                {{ form_errors(form.numero_contrat_assurance) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.coefficient_familial) }}
+                {{ form_widget(form.coefficient_familial) }}
+                {{ form_errors(form.coefficient_familial) }}
+            </div>
+        </div>
+
+        <div class="form-section5">
+            <h4>Cours</h4>
+            <div class="form-group">
+                {{ form_label(form.discipline_souhaitee) }}
+                {{ form_widget(form.discipline_souhaitee) }}
+                {{ form_errors(form.discipline_souhaitee) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.type_cours) }}
+                {{ form_widget(form.type_cours) }}
+                {{ form_errors(form.type_cours) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(form.observations) }}
+                {{ form_widget(form.observations) }}
+                {{ form_errors(form.observations) }}
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:2rem;">
+            <button type="submit" class="btn-submit">Valider</button>
+        </div>
     </div>
-</div>
+    {{ form_end(form) }}
 {% endblock %}
