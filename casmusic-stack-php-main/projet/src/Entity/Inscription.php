@@ -6,7 +6,7 @@ namespace App\Entity;
 use App\Repository\InscriptionRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-
+use App\Form\ResponsableLegalType;
 
 
 
@@ -49,6 +49,19 @@ class Inscription
     #[ORM\ManyToOne(inversedBy: 'inscriptions')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Eleve $eleve = null;
+    #[ORM\ManyToOne(targetEntity: ResponsableLegal::class)]
+    private $responsableLegal;
+
+    public function getResponsableLegal(): ?ResponsableLegal
+    {
+        return $this->responsableLegal;
+    }
+
+    public function setResponsableLegal(?ResponsableLegal $responsableLegal): self
+    {
+        $this->responsableLegal = $responsableLegal;
+        return $this;
+    }
 
     public function __construct()
     {

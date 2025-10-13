@@ -1,0 +1,142 @@
+{# templates/casmusic_controller/formEnfant.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription Enfant{% endblock %}
+
+{% block body %}
+    <style>
+        /* Container */
+        .container {
+            max-width: 900px;
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+
+        h2.text-center {
+            font-weight: 700;
+            color: #343a40;
+            margin-bottom: 30px;
+        }
+
+        /* Sections */
+        .form-section {
+            background-color: #ffc107;
+            color: #212529;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* Form rows */
+        .row.mb-3 {
+            margin-bottom: 20px !important;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        input.form-control,
+        select.form-control,
+        textarea.form-control {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+        }
+
+        input.form-control:focus,
+        select.form-control:focus,
+        textarea.form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+
+        /* Responsables légaux */
+        .responsable-legal strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        /* Submit button */
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        /* Informations complémentaires */
+        .info-complementaire {
+            background-color: #ffc107;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+    </style>
+
+    <div class="container">
+        <h2 class="text-center">Formulaire d'inscription</h2>
+
+        {{ form_start(form) }}
+
+        {# Élève mineur #}
+        <div class="form-section">Élève mineur</div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                {{ form_row(form.eleve.nom, {'attr': {'class': 'form-control', 'placeholder': 'Nom'}}) }}
+            </div>
+            <div class="col-md-6">
+                {{ form_row(form.eleve.prenom, {'attr': {'class': 'form-control', 'placeholder': 'Prénom'}}) }}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                {{ form_row(form.eleve.date_naissance, {'attr': {'class': 'form-control'}}) }}
+            </div>
+            <div class="col-md-8">
+                {{ form_row(form.eleve.adresse_principale, {'attr': {'class': 'form-control', 'placeholder': 'Adresse principale'}}) }}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                {{ form_row(form.eleve.cycle_musical, {'attr': {'class': 'form-control'}}) }}
+            </div>
+        </div>
+
+        {# Responsables légaux #}
+        <div class="form-section">Renseignements concernant le(s) représentant(s) légal(aux) de l'élève</div>
+        <div class="row mb-3 responsable-legal">
+            <div class="col-md-6">
+                {{ form_row(form.responsableLegal) }}
+            </div>
+        </div>
+
+        {# Informations complémentaires #}
+        <div class="info-complementaire">Informations complémentaires</div>
+        {{ form_row(form.numero_contrat_assurance, {'attr': {'class': 'form-control'}}) }}
+        {{ form_row(form.coefficient_familial, {'attr': {'class': 'form-control'}}) }}
+
+        <div class="d-flex justify-content-end mt-3">
+            <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+
+        {{ form_end(form, {'render_rest': false}) }}
+    </div>
+{% endblock %}
