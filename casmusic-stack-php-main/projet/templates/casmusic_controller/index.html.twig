@@ -5,6 +5,141 @@
         main{
             background: #fff2ce;
             min-height: 78vh;
+            padding: 2rem 3rem 0 3rem;
+        }
+
+        .accueil-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .image-section {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .content-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-title {
+            color: #e8983b;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .section-content {
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .section-content p {
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-orange {
+            color: #e8983b;
+            font-weight: bold;
+        }
+
+        .enseignements-list {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .enseignements-list li {
+            padding: 0.3rem 0;
+        }
+
+        .enseignements-list li::before {
+            content: "• ";
+            color: #e8983b;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .valeurs-section {
+            margin-top: 3rem;
+            margin-left: -3rem;
+            margin-right: -3rem;
+            padding: 2rem 3rem;
+            text-align: center;
+            background-color: white;
+        }
+
+        .valeurs-section h2 {
+            color: #e8983b;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .valeurs-citation {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .valeurs-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .valeur-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .valeur-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f0f0;
+            border-radius: 50%;
+        }
+
+        .valeur-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        .valeur-item p {
+            color: #999;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 968px) {
+            .accueil-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .valeurs-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 {% endblock %}
@@ -12,6 +147,57 @@
 {% block title %}Accueil{% endblock %}
 
 {% block body %}
-    <h2>Bienvenue sur la page d'accueil</h2>
-    <p>Voila le main du site les gars.</p>
+    <div class="accueil-container">
+        <div class="image-section">
+            <img src="/img/img-eveil.jpeg" alt="Notes de musique illustration">
+        </div>
+        
+        <div class="content-section">
+            <div>
+                <h2 class="section-title">Pourquoi choisir notre école ?</h2>
+                <div class="section-content">
+                    <p>Notre école est une école <span class="highlight-orange">qualifiée</span> avec des professeurs diplômés et passionnés blablablablabla</p>
+                    <p>Nous offrons des cours <span class="highlight-orange">adaptés</span> à tous les ages blablablablablabla</p>
+                    <p>Vous pourrez assister à des <span class="highlight-orange">concerts</span> mais aussi à des ateliers réguliers blablablablablabalbalbai</p>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="section-title">Nos différents enseignements</h2>
+                <div class="section-content">
+                    <p>Nous vous proposons trois enseignements différents, que vous pouvez consultez dès maintenant sur la page <span class="highlight-orange">enseignement</span> qui sont :</p>
+                    <ul class="enseignements-list">
+                        <li>Eveil musical</li>
+                        <li>Labo instrumental</li>
+                        <li>Parcours individuel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="valeurs-section">
+        <h2 class="section-title">Nos valeurs</h2>
+        <p class="valeurs-citation">"La musique donne un âme à nos cœurs et des ailes à la pensée"</p>
+        
+        <div class="valeurs-container">
+            <div class="valeur-item">
+                <div class="valeur-icon">❤️</div>
+                <h3>Passion</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor</p>
+            </div>
+            
+            <div class="valeur-item">
+                <div class="valeur-icon">💡</div>
+                <h3>Créativité</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor</p>
+            </div>
+            
+            <div class="valeur-item">
+                <div class="valeur-icon">👍</div>
+                <h3>Excellence</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor</p>
+            </div>
+        </div>
+    </div>
 {% endblock %}
