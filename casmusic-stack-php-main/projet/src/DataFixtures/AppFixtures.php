@@ -303,16 +303,19 @@ class AppFixtures extends Fixture
         $enseignement1 = new Enseignement();
         $enseignement1->setNom("Éveil musical");
         $enseignement1->setDescription("Cours collectif dès 4 ans pour découvrir la musique à travers le chant, le rythme et le jeu. Objectif : éveiller la curiosité et préparer à la pratique instrumentale.");
+        $enseignement1->setImgsrc("img/image1.png");
         $manager->persist($enseignement1);
 
         $enseignement2 = new Enseignement();
         $enseignement2->setNom("Labo instrumental");
         $enseignement2->setDescription("Atelier collectif dès 7 ans pour expérimenter plusieurs instruments avant de choisir celui à apprendre. Objectif : aider à l’orientation musicale.");
+        $enseignement2->setImgsrc("img/image2.png");
         $manager->persist($enseignement2);
 
         $enseignement3 = new Enseignement();
         $enseignement3->setNom("Parcours individuel");
         $enseignement3->setDescription("Cours individuel d’instrument pour enfants, ados ou adultes, complété par des ateliers collectifs. Objectif : apprentissage technique et expression musicale personnelle.");
+        $enseignement3->setImgsrc("img/image3.png");
         $manager->persist($enseignement3);
 
         // Flush pour enregistrer toutes les données

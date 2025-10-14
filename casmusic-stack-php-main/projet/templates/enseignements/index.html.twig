@@ -194,7 +194,9 @@
                     </section>
 
                     <section class="droite">
-                        <img src="{{ asset('img/img-eveil.jpeg') }}" alt="photo représentant un élève en cours de musique">
+                        {% if enseignement.imgsrc is not null %}
+                        <img src="{{ asset(enseignement.imgsrc) }}" alt="photo représentant un élève en cours de musique">
+                        {% endif %}
                     </section>
                 </section>
             {% endfor %}

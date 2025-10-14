@@ -19,6 +19,9 @@ class Enseignement
     #[ORM\Column(length: 255)]
     private ?string $description = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $imgsrc = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -44,6 +47,18 @@ class Enseignement
     public function setDescription(string $description): static
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    public function getImgsrc(): ?string
+    {
+        return $this->imgsrc;
+    }
+
+    public function setImgsrc(?string $imgsrc): static
+    {
+        $this->imgsrc = $imgsrc;
 
         return $this;
     }
