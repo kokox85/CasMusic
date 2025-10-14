@@ -1,0 +1,343 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rechercher Préinscription{% endblock %}
+
+{% block body %}
+    <style>
+        .container-preinscriptions {
+            min-height: 100vh;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .header-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .header-section h1 {
+            color: #e8983b;
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #e8983b 0%, #d17a2b 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .preinscriptions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .preinscriptions-table thead {
+            background: #e8983b;
+            color: white;
+        }
+
+        .preinscriptions-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .preinscriptions-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .preinscriptions-table tbody tr:hover {
+            background-color: #fff9f0;
+            transition: background-color 0.2s;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-en_attente {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-validee {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-refusee {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .no-data i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-action {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-view {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background-color: #138496;
+        }
+
+        .btn-validate {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-validate:hover {
+            background-color: #218838;
+        }
+
+        .btn-refuse {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-refuse:hover {
+            background-color: #c82333;
+        }
+
+        .date-cell {
+            white-space: nowrap;
+        }
+
+        .search-box {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #e8983b;
+        }
+    </style>
+
+    <div class="container-preinscriptions">
+        <div class="header-section">
+            <h1>Rechercher Préinscription</h1>
+            
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <div class="number">{{ inscriptions|length }}</div>
+                    <div class="label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">{{ inscriptions|filter(i => i.statut == 'en_attente')|length }}</div>
+                    <div class="label">En attente</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">{{ inscriptions|filter(i => i.statut == 'validee')|length }}</div>
+                    <div class="label">Validées</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Rechercher par nom, prénom, discipline..." onkeyup="filterTable()">
+            </div>
+
+            {% if inscriptions|length > 0 %}
+                <table class="preinscriptions-table" id="inscriptionsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date inscription</th>
+                            <th>Élève</th>
+                            <th>Date de naissance</th>
+                            <th>Contact</th>
+                            <th>Adresse</th>
+                            <th>Discipline souhaitée</th>
+                            <th>Type de cours</th>
+                            <th>Année scolaire</th>
+                            <th>Coefficient familial</th>
+                            <th>Observations</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inscription in inscriptions %}
+                            <tr>
+                                <td>#{{ inscription.id }}</td>
+                                <td class="date-cell">{{ inscription.dateCreation|date('d/m/Y H:i') }}</td>
+                                <td>
+                                    <strong>{{ inscription.eleve.nom|upper }} {{ inscription.eleve.prenom }}</strong>
+                                </td>
+                                <td>{{ inscription.eleve.dateNaissance|date('d/m/Y') }}</td>
+                                <td>
+                                    {% if inscription.eleve.email %}
+                                        <div>{{ inscription.eleve.email }}</div>
+                                    {% endif %}
+                                    {% if inscription.eleve.telephonePortable %}
+                                        <div><small>Portable: {{ inscription.eleve.telephonePortable }}</small></div>
+                                    {% endif %}
+                                    {% if inscription.eleve.telephoneDomicile %}
+                                        <div><small>Domicile: {{ inscription.eleve.telephoneDomicile }}</small></div>
+                                    {% endif %}
+                                </td>
+                                <td>{{ inscription.eleve.adressePrincipale }}</td>
+                                <td>{{ inscription.disciplineSouhaitee ?? 'Non spécifiée' }}</td>
+                                <td>{{ inscription.typeCours ?? 'Non spécifié' }}</td>
+                                <td>{{ inscription.anneeScolaire ?? 'N/A' }}</td>
+                                <td>{{ inscription.coefficientFamilial }}</td>
+                                <td>{{ inscription.observations ?? '-' }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ inscription.statut }}">
+                                        {% if inscription.statut == 'en_attente' %}
+                                            En attente
+                                        {% elseif inscription.statut == 'validee' %}
+                                            Validée
+                                        {% elseif inscription.statut == 'refusee' %}
+                                            Refusée
+                                        {% else %}
+                                            {{ inscription.statut }}
+                                        {% endif %}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        {% if inscription.statut == 'en_attente' %}
+                                            <button class="btn-action btn-validate" onclick="validateInscription({{ inscription.id }})">
+                                                Valider
+                                            </button>
+                                            <button class="btn-action btn-refuse" onclick="refuseInscription({{ inscription.id }})">
+                                                Refuser
+                                            </button>
+                                        {% else %}
+                                            <span style="color: #999; font-style: italic;">Traité</span>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-data">
+                    <p>Aucune préinscription pour le moment.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Fonction de recherche dans le tableau
+        function filterTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('inscriptionsTable');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                
+                if (text.includes(filter)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        }
+
+        // Fonction pour valider une inscription
+        function validateInscription(id) {
+            if (confirm('Êtes-vous sûr de vouloir VALIDER cette préinscription ?')) {
+                // TODO: Envoyer une requête pour mettre à jour le statut
+                window.location.href = '/preinscription/valider/' + id;
+            }
+        }
+
+        // Fonction pour refuser une inscription
+        function refuseInscription(id) {
+            if (confirm('Êtes-vous sûr de vouloir REFUSER cette préinscription ?')) {
+                // TODO: Envoyer une requête pour mettre à jour le statut
+                window.location.href = '/preinscription/refuser/' + id;
+            }
+        }
+    </script>
+{% endblock %}
