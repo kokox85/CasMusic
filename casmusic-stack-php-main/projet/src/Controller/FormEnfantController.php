@@ -65,9 +65,9 @@ class FormEnfantController extends AbstractController
             // Créer le lien entre l'élève et le responsable
             $lien = new LienEleveRepresentant();
             $lien->setEleve($eleve);
-            $lien->setResponsableLegal($responsable);
-            $lien->setLien($data['responsable_lien']);
-            $lien->setRepresentantPrincipal(true);
+            $lien->setRepresentant($responsable);
+            $lien->setTypeResponsable($data['responsable_lien']);
+            $lien->setEstPrincipal(true);
 
             $em->persist($lien);
 
@@ -141,9 +141,6 @@ class FormEnfantController extends AbstractController
         }
         if (empty($data['responsable_prenom'])) {
             $errors[] = 'Le prénom du responsable légal est obligatoire.';
-        }
-        if (empty($data['responsable_adresse'])) {
-            $errors[] = 'L\'adresse du responsable légal est obligatoire.';
         }
         if (empty($data['responsable_email'])) {
             $errors[] = 'L\'e-mail du responsable légal est obligatoire.';
