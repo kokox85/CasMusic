@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Préinscription - Choix{% endblock %}
+
+{% block body %}
+    <style>
+        .choix-container {
+            min-height: 100vh;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #fff2ce 0%, #e8983b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .choix-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .choix-box h1 {
+            color: #e8983b;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .choix-box p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .choix-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .choix-btn {
+            background: linear-gradient(135deg, #e8983b 0%, #d17a2b 100%);
+            color: white;
+            padding: 2rem 3rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(232, 152, 59, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .choix-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(232, 152, 59, 0.6);
+        }
+
+        .choix-btn:active {
+            transform: translateY(-2px);
+        }
+    </style>
+
+    <div class="choix-container">
+        <div class="choix-box">
+            <h1>Préinscription</h1>
+            <p>Veuillez sélectionner le type de préinscription</p>
+
+            <div class="choix-buttons">
+                <a href="{{ path('app_form_enfant_mineur') }}" class="choix-btn">
+                    Élève Mineur
+                </a>
+                <a href="#" class="choix-btn" onclick="alert('Formulaire majeur à venir'); return false;">
+                    Élève Majeur
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

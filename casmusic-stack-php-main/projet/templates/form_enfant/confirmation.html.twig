@@ -1,0 +1,146 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confirmation de préinscription{% endblock %}
+
+{% block body %}
+    <style>
+        .confirmation-container {
+            min-height: 100vh;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #d4edda 0%, #28a745 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .confirmation-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .confirmation-box h1 {
+            color: #28a745;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .confirmation-box .message {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            color: #e8983b;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box strong {
+            color: #333;
+        }
+
+        .documents-list {
+            background: #fff3cd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+
+        .documents-list h4 {
+            color: #856404;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .documents-list ul {
+            color: #856404;
+            line-height: 2;
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #e8983b 0%, #d17a2b 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(232, 152, 59, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 2rem;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(232, 152, 59, 0.6);
+        }
+    </style>
+
+    <div class="confirmation-container">
+        <div class="confirmation-box">
+            <div class="success-icon">✓</div>
+            <h1>Préinscription validée !</h1>
+            <p class="message">Merci pour votre préinscription. Votre demande a été enregistrée avec succès.</p>
+
+            <div class="info-box">
+                <h3>Récapitulatif de votre préinscription</h3>
+                <p><strong>Numéro de dossier :</strong> #{{ inscription.id }}</p>
+                <p><strong>Élève :</strong> {{ inscription.eleve.prenom }} {{ inscription.eleve.nom|upper }}</p>
+                <p><strong>Date de naissance :</strong> {{ inscription.eleve.dateNaissance|date('d/m/Y') }}</p>
+                {% if inscription.disciplineSouhaitee %}
+                    <p><strong>Discipline souhaitée :</strong> {{ inscription.disciplineSouhaitee }}</p>
+                {% endif %}
+                <p><strong>Coefficient familial :</strong> {{ inscription.coefficientFamilial }}</p>
+                <p><strong>Statut :</strong> En attente de validation</p>
+
+                <div class="documents-list">
+                    <h4>Prochaines étapes</h4>
+                    <p>Un rendez-vous avec notre conseillère sera prochainement organisé.</p>
+                    <p><strong>Merci de vous présenter avec les documents suivants :</strong></p>
+                    <ul>
+                        <li>Pièce d'identité de l'élève</li>
+                        <li>Pièce d'identité du responsable légal</li>
+                        <li>Justificatif de domicile récent</li>
+                        <li>Justificatif de situation financière (pour le coefficient familial)</li>
+                        <li>Photo d'identité de l'élève</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><em>Ces documents permettront de vérifier les données enregistrées.</em></p>
+                </div>
+            </div>
+
+            <a href="{{ path('app_enseignements') }}" class="btn-home">Retour à l'accueil</a>
+        </div>
+    </div>
+{% endblock %}

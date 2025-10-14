@@ -23,6 +23,6 @@ final class ChoixAgeEnseignementController extends AbstractController
     #[Route('/inscription/enfant', name: 'app_inscription_enfant')]
     public function enfant(): Response
     {
-        return $this->redirectToRoute('app_inscription_new');
+        return $this->redirectToRoute('app_form_enfant_mineur');
     }
 }

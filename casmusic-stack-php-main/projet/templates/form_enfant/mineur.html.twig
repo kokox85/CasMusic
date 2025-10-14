@@ -1,0 +1,326 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription Enfant{% endblock %}
+
+{% block body %}
+    <style>
+        .container {
+            max-width: 900px;
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 50px auto;
+        }
+
+        h2.text-center {
+            font-weight: 700;
+            color: #343a40;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-section {
+            background-color: #ffc107;
+            color: #212529;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        .info-complementaire {
+            background-color: #ffc107;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-left: -15px;
+            margin-right: -15px;
+        }
+
+        .row.mb-3 {
+            margin-bottom: 20px !important;
+        }
+
+        .col-md-4,
+        .col-md-6,
+        .col-md-8 {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .col-md-4 {
+            flex: 0 0 33.333333%;
+            max-width: 33.333333%;
+        }
+
+        .col-md-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+
+        .col-md-8 {
+            flex: 0 0 66.666667%;
+            max-width: 66.666667%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+            color: #343a40;
+        }
+
+        label.required::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        input.form-control,
+        select.form-control {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            padding: 10px 12px;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        input.form-control:focus,
+        select.form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .errors {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .errors ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-content-end {
+            justify-content: flex-end;
+        }
+
+        .mt-3 {
+            margin-top: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6c757d;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #007bff;
+        }
+
+        @media (max-width: 768px) {
+            .col-md-4,
+            .col-md-6,
+            .col-md-8 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+
+    <div class="container">
+        <h2 class="text-center">Formulaire d'inscription</h2>
+
+        {% if errors is defined and errors|length > 0 %}
+            <div class="errors">
+                <strong>Erreurs détectées :</strong>
+                <ul>
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ path('app_form_enfant_mineur_submit') }}">
+            
+            <div class="form-section">Élève mineur</div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nom" class="required">Nom</label>
+                        <input type="text" id="nom" name="nom" class="form-control" placeholder="Nom" value="{{ data.nom ?? '' }}" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="prenom" class="required">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" class="form-control" placeholder="Prénom" value="{{ data.prenom ?? '' }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="date_naissance" class="required">Date de naissance</label>
+                        <input type="date" id="date_naissance" name="date_naissance" class="form-control" value="{{ data.date_naissance ?? '' }}" required>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label for="adresse" class="required">Adresse principale</label>
+                        <input type="text" id="adresse" name="adresse" class="form-control" placeholder="Numéro, rue, code postal, ville" value="{{ data.adresse ?? '' }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="cycle_musical">Cycle musical</label>
+                        <select id="cycle_musical" name="cycle_musical" class="form-control">
+                            <option value="">Sélectionner</option>
+                            <option value="1er cycle" {{ (data.cycle_musical ?? '') == '1er cycle' ? 'selected' : '' }}>1er cycle</option>
+                            <option value="2ème cycle" {{ (data.cycle_musical ?? '') == '2ème cycle' ? 'selected' : '' }}>2ème cycle</option>
+                            <option value="3ème cycle" {{ (data.cycle_musical ?? '') == '3ème cycle' ? 'selected' : '' }}>3ème cycle</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">Renseignements concernant le représentant légal de l'élève</div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="responsable_nom" class="required">Nom du responsable</label>
+                        <input type="text" id="responsable_nom" name="responsable_nom" class="form-control" placeholder="Nom" value="{{ data.responsable_nom ?? '' }}" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="responsable_prenom" class="required">Prénom du responsable</label>
+                        <input type="text" id="responsable_prenom" name="responsable_prenom" class="form-control" placeholder="Prénom" value="{{ data.responsable_prenom ?? '' }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="responsable_lien" class="required">Lien de parenté</label>
+                        <select id="responsable_lien" name="responsable_lien" class="form-control" required>
+                            <option value="">Sélectionner</option>
+                            <option value="Père" {{ (data.responsable_lien ?? '') == 'Père' ? 'selected' : '' }}>Père</option>
+                            <option value="Mère" {{ (data.responsable_lien ?? '') == 'Mère' ? 'selected' : '' }}>Mère</option>
+                            <option value="Tuteur" {{ (data.responsable_lien ?? '') == 'Tuteur' ? 'selected' : '' }}>Tuteur</option>
+                            <option value="Tutrice" {{ (data.responsable_lien ?? '') == 'Tutrice' ? 'selected' : '' }}>Tutrice</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="responsable_email" class="required">E-mail du responsable</label>
+                        <input type="email" id="responsable_email" name="responsable_email" class="form-control" placeholder="exemple@email.com" value="{{ data.responsable_email ?? '' }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="responsable_telephone" class="required">Téléphone du responsable</label>
+                        <input type="tel" id="responsable_telephone" name="responsable_telephone" class="form-control" placeholder="06 12 34 56 78" value="{{ data.responsable_telephone ?? '' }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-complementaire">Informations complémentaires</div>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="coefficient_familial" class="required">Coefficient familial</label>
+                        <select id="coefficient_familial" name="coefficient_familial" class="form-control" required>
+                            <option value="">Sélectionner</option>
+                            <option value="Échelon 1" {{ (data.coefficient_familial ?? '') == 'Échelon 1' ? 'selected' : '' }}>Échelon 1</option>
+                            <option value="Échelon 2" {{ (data.coefficient_familial ?? '') == 'Échelon 2' ? 'selected' : '' }}>Échelon 2</option>
+                            <option value="Échelon 3" {{ (data.coefficient_familial ?? '') == 'Échelon 3' ? 'selected' : '' }}>Échelon 3</option>
+                            <option value="Échelon 4" {{ (data.coefficient_familial ?? '') == 'Échelon 4' ? 'selected' : '' }}>Échelon 4</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="discipline_souhaitee">Discipline souhaitée</label>
+                        <input type="text" id="discipline_souhaitee" name="discipline_souhaitee" class="form-control" placeholder="Piano, guitare, violon..." value="{{ data.discipline_souhaitee ?? '' }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="type_cours">Type de cours</label>
+                        <select id="type_cours" name="type_cours" class="form-control">
+                            <option value="">Sélectionner</option>
+                            <option value="Individuel" {{ (data.type_cours ?? '') == 'Individuel' ? 'selected' : '' }}>Individuel</option>
+                            <option value="Collectif" {{ (data.type_cours ?? '') == 'Collectif' ? 'selected' : '' }}>Collectif</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <input type="hidden" name="annee_scolaire" value="2024-2025">
+
+            <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn-primary">Valider</button>
+            </div>
+        </form>
+
+        <div style="text-align: center;">
+            <a href="{{ path('app_choix_age_enseignement') }}" class="back-link">Retour au choix</a>
+        </div>
+    </div>
+{% endblock %}
