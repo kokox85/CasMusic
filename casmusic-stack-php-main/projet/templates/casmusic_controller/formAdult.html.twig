@@ -150,8 +150,14 @@
 {% block title %}Accueil{% endblock %}
 
 {% block body %}
-    {{ form_start(form, {'attr': {'class': 'custom-form'}}) }}
+    {{ form_start(form, {'attr': {'class': 'custom-form', 'novalidate': 'novalidate', 'data-turbo': 'false'}}) }}
     {{ form_errors(form) }}
+    {# Flash success messages #}
+    {% for message in app.session.flashBag.get('success') %}
+    <div class="alert alert-success">
+    {{ message }}
+    </div>
+    {% endfor %}
     <div class="eleve1">
         <h2>Inscription Adulte</h2>
 
@@ -159,12 +165,20 @@
             <h4>Identité</h4>
             <div class="form-group">
                 {{ form_label(form.eleve.nom) }}
-                {{ form_widget(form.eleve.nom) }}
+                {{ form_widget(form.eleve.nom, {
+                    'attr': {
+                        'class': form.eleve.nom.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
                 {{ form_errors(form.eleve.nom) }}
             </div>
             <div class="form-group">
                 {{ form_label(form.eleve.prenom) }}
-                {{ form_widget(form.eleve.prenom) }}
+                {{ form_widget(form.eleve.prenom, {
+                    'attr': {
+                        'class': form.eleve.prenom.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
                 {{ form_errors(form.eleve.prenom) }}
             </div>
         </div>
@@ -178,7 +192,11 @@
             </div>
             <div class="form-group">
                 {{ form_label(form.eleve.adresse_principale) }}
-                {{ form_widget(form.eleve.adresse_principale) }}
+                {{ form_widget(form.eleve.adresse_principale, {
+                    'attr': {
+                        'class': form.eleve.adresse_principale.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
                 {{ form_errors(form.eleve.adresse_principale) }}
             </div>
             <div class="form-group">
@@ -235,7 +253,11 @@
             <h4>Assurance</h4>
             <div class="form-group">
                 {{ form_label(form.numero_contrat_assurance) }}
-                {{ form_widget(form.numero_contrat_assurance) }}
+                {{ form_widget(form.numero_contrat_assurance, {
+                    'attr': {
+                        'class': form.numero_contrat_assurance.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
                 {{ form_errors(form.numero_contrat_assurance) }}
             </div>
             <div class="form-group">
@@ -249,17 +271,29 @@
             <h4>Cours</h4>
             <div class="form-group">
                 {{ form_label(form.discipline_souhaitee) }}
-                {{ form_widget(form.discipline_souhaitee) }}
+                {{ form_widget(form.discipline_souhaitee, {
+                    'attr': {
+                        'class': form.discipline_souhaitee.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
                 {{ form_errors(form.discipline_souhaitee) }}
             </div>
             <div class="form-group">
                 {{ form_label(form.type_cours) }}
-                {{ form_widget(form.type_cours) }}
+                {{ form_widget(form.type_cours, {
+                    'attr': {
+                        'class': form.type_cours.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
                 {{ form_errors(form.type_cours) }}
             </div>
             <div class="form-group">
                 {{ form_label(form.observations) }}
-                {{ form_widget(form.observations) }}
+                {{ form_widget(form.observations, {
+                    'attr': {
+                        'class': form.observations.vars.errors|length > 0 ? 'is-invalid' : ''
+                    }
+                }) }}
                 {{ form_errors(form.observations) }}
             </div>
         </div>

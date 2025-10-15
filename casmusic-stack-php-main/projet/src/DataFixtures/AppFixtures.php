@@ -6,7 +6,7 @@ use App\Entity\Eleve;
 use App\Entity\ResponsableLegal;
 use App\Entity\LienEleveRepresentant;
 use App\Entity\Inscription;
-use app\Entity\Enseignement;
+use App\Entity\Enseignement;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -96,8 +96,9 @@ class AppFixtures extends Fixture
         $inscription1->setStatut('validee');
         $inscription1->setNumeroContratAssurance('123456789A');
         $inscription1->setCoefficientFamilial('coeff_1');
-        $inscription1->setDisciplineSouhaitee('Piano');
-        $inscription1->setTypeCours('Cursus supplémentaire');
+    // Discipline et type de cours restreints aux valeurs proposées
+    $inscription1->setDisciplineSouhaitee('piano');
+    $inscription1->setTypeCours('individuel');
         $inscription1->setObservations('Débutant, très motivé');
         $manager->persist($inscription1);
         
@@ -130,8 +131,8 @@ class AppFixtures extends Fixture
         $inscription2->setStatut('validee');
         $inscription2->setNumeroContratAssurance('987654321B');
         $inscription2->setCoefficientFamilial('coeff_2');
-        $inscription2->setDisciplineSouhaitee('Violon');
-        $inscription2->setTypeCours('Eveil 1 mercredi de 9h à 10h');
+    $inscription2->setDisciplineSouhaitee('violon');
+    $inscription2->setTypeCours('eveil');
         $inscription2->setObservations(null);
         $manager->persist($inscription2);
         
@@ -164,8 +165,8 @@ class AppFixtures extends Fixture
         $inscription3->setStatut('en_attente');
         $inscription3->setNumeroContratAssurance('456789123C');
         $inscription3->setCoefficientFamilial('coeff_1');
-        $inscription3->setDisciplineSouhaitee('Guitare');
-        $inscription3->setTypeCours('Loisirs');
+    $inscription3->setDisciplineSouhaitee('guitare');
+    $inscription3->setTypeCours('individuel');
         $inscription3->setObservations('En attente de validation du niveau');
         $manager->persist($inscription3);
         
@@ -192,8 +193,8 @@ class AppFixtures extends Fixture
         $inscription4->setStatut('validee');
         $inscription4->setNumeroContratAssurance('789123456D');
         $inscription4->setCoefficientFamilial('coeff_1');
-        $inscription4->setDisciplineSouhaitee('Chant');
-        $inscription4->setTypeCours('Parcours individuel');
+    $inscription4->setDisciplineSouhaitee('chant');
+    $inscription4->setTypeCours('individuel');
         $inscription4->setObservations('Prépare un concours');
         $manager->persist($inscription4);
         
@@ -234,8 +235,9 @@ class AppFixtures extends Fixture
         $inscription5->setStatut('validee');
         $inscription5->setNumeroContratAssurance('321654987E');
         $inscription5->setCoefficientFamilial('coeff_3');
-        $inscription5->setDisciplineSouhaitee('Flûte');
-        $inscription5->setTypeCours('Eveil 1 mercredi de 10h à 11h');
+    // Choix d'une flûte proposée: traversière ou à bec. Ici: traversière
+    $inscription5->setDisciplineSouhaitee('flute_traversiere');
+    $inscription5->setTypeCours('eveil');
         $inscription5->setObservations('Parents séparés, garde alternée');
         $manager->persist($inscription5);
         
@@ -260,8 +262,9 @@ class AppFixtures extends Fixture
         $inscription6->setStatut('validee');
         $inscription6->setNumeroContratAssurance('654321987F');
         $inscription6->setCoefficientFamilial('coeff_1');
-        $inscription6->setDisciplineSouhaitee('Batterie');
-        $inscription6->setTypeCours('Labo 1 mercredi de 14h à 16h');
+    // Batterie rattachée aux percussions dans les disciplines proposées
+    $inscription6->setDisciplineSouhaitee('percussions');
+    $inscription6->setTypeCours('labo');
         $inscription6->setObservations('Expérience en autodidacte');
         $manager->persist($inscription6);
         
@@ -294,8 +297,8 @@ class AppFixtures extends Fixture
         $inscription7->setStatut('validee');
         $inscription7->setNumeroContratAssurance('147258369G');
         $inscription7->setCoefficientFamilial('coeff_2');
-        $inscription7->setDisciplineSouhaitee('Violoncelle');
-        $inscription7->setTypeCours('Cursus supplémentaire');
+    $inscription7->setDisciplineSouhaitee('violoncelle');
+    $inscription7->setTypeCours('individuel');
         $inscription7->setObservations('Même famille que Lucas Dubois');
         $manager->persist($inscription7);
 
