@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Choix de l'âge{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        .body-content {
+            background: #fff2ce;
+            min-height: 78vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .choice-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 100%;
+        }
+
+        .choice-title {
+            color: #e8983b;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .age-button {
+            flex: 1;
+            padding: 30px 20px;
+            border: 2px solid #e8983b;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .age-button:hover {
+            background: #e8983b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .button-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .button-desc {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .age-button:hover .button-desc {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .buttons-container {
+                flex-direction: column;
+            }
+
+            .age-button {
+                padding: 20px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="body-content">
+        <div class="choice-box">
+            <h2 class="choice-title">Choisissez ce que vous souhaitez :</h2>
+
+            <div class="buttons-container">
+                <a href="{{ path('app_formAdult') }}" class="age-button">
+                    <div class="button-title">Je souhaite inscrire mon enfant</div>
+                    <br>
+                    <div class="button-desc">Les cours disponibles sont éveil et labo.</div>
+                </a>
+
+                <a href="{{ path('app_inscription_enfant') }}" class="age-button">
+                    <div class="button-title">Je souhaite m'inscrire</div>
+                    <br>
+                    <div class="button-desc">Le cours disponible est le parcours individuel.</div>
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

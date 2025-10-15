@@ -2,9 +2,15 @@
 
 namespace App\Entity;
 
+
 use App\Repository\InscriptionRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+
+
+
 
 #[ORM\Entity(repositoryClass: InscriptionRepository::class)]
 class Inscription
@@ -42,6 +48,7 @@ class Inscription
     private ?\DateTimeInterface $date_creation = null;
 
     #[ORM\ManyToOne(inversedBy: 'inscriptions')]
+    #[Assert\Valid]
     #[ORM\JoinColumn(nullable: false)]
     private ?Eleve $eleve = null;
 

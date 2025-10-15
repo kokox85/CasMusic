@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EleveRepository::class)]
 class Eleve
@@ -35,15 +36,29 @@ class Eleve
     private ?string $cycle_musical = null;
 
     #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\NotBlank(message: 'Le téléphone portable est obligatoire', normalizer: 'trim')]
+    #[Assert\Regex(
+        pattern: '/^(?:(?:\+|00)33|0)[1-9][0-9]{8}$/',
+        message: 'Le numéro de téléphone portable doit être au format français valide (ex: 0612345678 ou +33612345678)'
+    )]
     private ?string $telephone_portable = null;
 
     #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Regex(
+        pattern: '/^(?:(?:\+|00)33|0)[1-9][0-9]{8}$/',
+        message: 'Le numéro de téléphone domicile doit être au format français valide (ex: 0123456789 ou +33123456789)'
+    )]
     private ?string $telephone_domicile = null;
 
     #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Regex(
+        pattern: '/^(?:(?:\+|00)33|0)[1-9][0-9]{8}$/',
+        message: 'Le numéro de téléphone professionnel doit être au format français valide (ex: 0123456789 ou +33123456789)'
+    )]
     private ?string $telephone_professionnel = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Email(message: 'L\'email {{ value }} n\'est pas valide')]
     private ?string $email = null;
 
     /**
