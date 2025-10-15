@@ -117,6 +117,7 @@ final class AdultFormController extends AbstractController
                 $anneeScolaire = (new \DateTime())->format('Y'); // ou le format souhaité
                 $inscription->setAnneeScolaire($anneeScolaire);
                 $inscription->setDateInscription(new \DateTime('now'));
+                $inscription->setStatut('en_attente');
 
                 // Persiste l'élève lié
                 $eleve = $inscription->getEleve();
@@ -125,16 +126,29 @@ final class AdultFormController extends AbstractController
                 $entityManager->persist($inscription);
                 $entityManager->flush();
                 $this->addFlash('success', 'Inscription enregistrée avec succès.');
-                // Redirige vers le formulaire 
-                return $this->redirectToRoute('app_formAdult');
+                // Redirige vers la page de confirmation
+                return $this->redirectToRoute('app_formAdult_confirmation', ['id' => $inscription->getId()]);
             }
         }
 
-    // regarder l'appell ajax car la page ne se rafraichi pas mais l'erreur est presente
-
         // Affiche le formulaire (avec les erreurs si invalide)
-        return $this->render('casmusic_controller/formAdult.html.twig', [
+        return $this->render('form_adulte/formAdult.html.twig', [
             'form' => $form->createView(),
         ]);
     }
+
+    #[Route('/formAdult/confirmation/{id}', name: 'app_formAdult_confirmation')]
+    public function confirmation(int $id, EntityManagerInterface $entityManager): Response
+    {
+        $inscription = $entityManager->getRepository(Inscription::class)->find($id);
+
+        if (!$inscription) {
+            throw $this->createNotFoundException('Inscription non trouvée');
+        }
+
+        return $this->render('form_adulte/formAdultConfirmation.html.twig', [
+            'inscription' => $inscription
+        ]);
+    }
 }
+    
