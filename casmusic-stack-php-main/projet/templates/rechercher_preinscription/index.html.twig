@@ -2,6 +2,11 @@
 
 {% block title %}Rechercher Préinscription{% endblock %}
 
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('rechercher_preinscription.js') }}" defer></script>
+{% endblock %}
+
 {% block body %}
     <style>
         .container-preinscriptions {
@@ -193,25 +198,39 @@
             outline: none;
             border-color: #e8983b;
         }
+
+        .cout-badge {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
     </style>
+
+    <script>
+    </script>
 
     <div class="container-preinscriptions">
         <div class="header-section">
             <h1>Rechercher Préinscription</h1>
             
             <div class="stats-bar">
-                <div class="stat-card">
-                    <div class="number">{{ inscriptions|length }}</div>
-                    <div class="label">Total</div>
-                </div>
+{#                <div class="stat-card">#}
+{#                    <div class="number">{{ inscriptions|length }}</div>#}
+{#                    <div class="label">Total</div>#}
+{#                </div>#}
                 <div class="stat-card">
                     <div class="number">{{ inscriptions|filter(i => i.statut == 'en_attente')|length }}</div>
-                    <div class="label">En attente</div>
+                    <div class="label">Total</div>
                 </div>
-                <div class="stat-card">
-                    <div class="number">{{ inscriptions|filter(i => i.statut == 'validee')|length }}</div>
-                    <div class="label">Validées</div>
-                </div>
+{#                <div class="stat-card">#}
+{#                    <div class="number">{{ inscriptions|filter(i => i.statut == 'validee')|length }}</div>#}
+{#                    <div class="label">Validées</div>#}
+{#                </div>#}
             </div>
         </div>
 
@@ -234,6 +253,7 @@
                             <th>Type de cours</th>
                             <th>Année scolaire</th>
                             <th>Coefficient familial</th>
+                            <th>Coût estimé</th>
                             <th>Observations</th>
                             <th>Statut</th>
                             <th>Actions</th>
@@ -241,6 +261,7 @@
                     </thead>
                     <tbody>
                         {% for inscription in inscriptions %}
+                            {% if inscription.statut == 'en_attente' %}
                             <tr>
                                 <td>#{{ inscription.id }}</td>
                                 <td class="date-cell">{{ inscription.dateCreation|date('d/m/Y H:i') }}</td>
@@ -264,20 +285,16 @@
                                 <td>{{ inscription.typeCours ?? 'Non spécifié' }}</td>
                                 <td>{{ inscription.anneeScolaire ?? 'N/A' }}</td>
                                 <td>{{ inscription.coefficientFamilial }}</td>
-                                <td>{{ inscription.observations ?? '-' }}</td>
                                 <td>
-                                    <span class="status-badge status-{{ inscription.statut }}">
-                                        {% if inscription.statut == 'en_attente' %}
-                                            En attente
-                                        {% elseif inscription.statut == 'validee' %}
-                                            Validée
-                                        {% elseif inscription.statut == 'refusee' %}
-                                            Refusée
-                                        {% else %}
-                                            {{ inscription.statut }}
-                                        {% endif %}
-                                    </span>
+                                    {% set coutEstime = inscription.calculerCoutEstime() %}
+                                    {% if coutEstime is not null %}
+                                        <strong style="color: #e8983b; font-size: 1.1em;">{{ coutEstime|number_format(2, ',', ' ') }} €</strong>
+                                    {% else %}
+                                        <span style="color: #999;">Non calculable</span>
+                                    {% endif %}
                                 </td>
+                                <td>{{ inscription.observations ?? '-' }}</td>
+                                <td>En attente</td>
                                 <td>
                                     <div class="action-buttons">
                                         {% if inscription.statut == 'en_attente' %}
@@ -293,6 +310,7 @@
                                     </div>
                                 </td>
                             </tr>
+                        {% endif %}
                         {% endfor %}
                     </tbody>
                 </table>
@@ -303,41 +321,4 @@
             {% endif %}
         </div>
     </div>
-
-    <script>
-        // Fonction de recherche dans le tableau
-        function filterTable() {
-            const input = document.getElementById('searchInput');
-            const filter = input.value.toLowerCase();
-            const table = document.getElementById('inscriptionsTable');
-            const rows = table.getElementsByTagName('tr');
-
-            for (let i = 1; i < rows.length; i++) {
-                const row = rows[i];
-                const text = row.textContent.toLowerCase();
-                
-                if (text.includes(filter)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            }
-        }
-
-        // Fonction pour valider une inscription
-        function validateInscription(id) {
-            if (confirm('Êtes-vous sûr de vouloir VALIDER cette préinscription ?')) {
-                // TODO: Envoyer une requête pour mettre à jour le statut
-                window.location.href = '/preinscription/valider/' + id;
-            }
-        }
-
-        // Fonction pour refuser une inscription
-        function refuseInscription(id) {
-            if (confirm('Êtes-vous sûr de vouloir REFUSER cette préinscription ?')) {
-                // TODO: Envoyer une requête pour mettre à jour le statut
-                window.location.href = '/preinscription/refuser/' + id;
-            }
-        }
-    </script>
 {% endblock %}
