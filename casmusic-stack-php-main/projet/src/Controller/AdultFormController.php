@@ -50,10 +50,66 @@ final class AdultFormController extends AbstractController
                     $eleveForm->get('telephone_professionnel')->addError(new FormError('Téléphone professionnel invalide (format français attendu).'));
                 }
 
-                // Exemple supplémentaire comme dans l'image: bloquer un email particulier
-                if ($eleve->getEmail() === 'email@interdit.com') {
+                // Validation nom
+                $nom = $eleve->getNom();
+                if ($nom === null || trim($nom) === '') {
+                    $eleveForm->get('nom')->addError(new FormError('Le nom est obligatoire.'));
+                }
+
+                // Validation prénom
+                $prenom = $eleve->getPrenom();
+                if ($prenom === null || trim($prenom) === '') {
+                    $eleveForm->get('prenom')->addError(new FormError('Le prénom est obligatoire.'));
+                }
+
+                // Validation adresse
+                $adresse = $eleve->getAdressePrincipale();
+                if ($adresse === null || trim($adresse) === '') {
+                    $eleveForm->get('adresse_principale')->addError(new FormError('L\'adresse est obligatoire.'));
+                }
+
+                // Validation email
+                $email = $eleve->getEmail();
+                if ($email === null || trim($email) === '') {
+                    $eleveForm->get('email')->addError(new FormError('L\'email est obligatoire.'));
+                } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    $eleveForm->get('email')->addError(new FormError('L\'email n\'est pas valide.'));
+                } elseif ($email === 'email@interdit.com') {
                     $eleveForm->get('email')->addError(new FormError("Cet email n'est pas autorisé."));
                 }
+
+                // Validation date de naissance
+                $dateNaissance = $eleve->getDateNaissance();
+                if ($dateNaissance === null) {
+                    $eleveForm->get('date_naissance')->addError(new FormError('La date de naissance est obligatoire.'));
+                }
+
+                // Validation cycle musical
+                $cycleMusical = $eleve->getCycleMusical();
+                if ($cycleMusical === null || trim($cycleMusical) === '') {
+                    $eleveForm->get('cycle_musical')->addError(new FormError('Le cycle musical est obligatoire.'));
+                }
+            }
+
+            // Validation des champs Inscription
+            $numeroContrat = $inscription->getNumeroContratAssurance();
+            if ($numeroContrat === null || trim($numeroContrat) === '') {
+                $form->get('numero_contrat_assurance')->addError(new FormError('Le numéro de contrat d\'assurance est obligatoire.'));
+            }
+
+            $coefficientFamilial = $inscription->getCoefficientFamilial();
+            if ($coefficientFamilial === null || trim($coefficientFamilial) === '') {
+                $form->get('coefficient_familial')->addError(new FormError('Le coefficient familial est obligatoire.'));
+            }
+
+            $disciplineSouhaitee = $inscription->getDisciplineSouhaitee();
+            if ($disciplineSouhaitee === null || trim($disciplineSouhaitee) === '') {
+                $form->get('discipline_souhaitee')->addError(new FormError('La discipline souhaitée est obligatoire.'));
+            }
+
+            $typeCours = $inscription->getTypeCours();
+            if ($typeCours === null || trim($typeCours) === '') {
+                $form->get('type_cours')->addError(new FormError('Le type de cours est obligatoire.'));
             }
 
             // Maintenant on teste isValid() (devient false si on a ajouté des erreurs ci-dessus)
