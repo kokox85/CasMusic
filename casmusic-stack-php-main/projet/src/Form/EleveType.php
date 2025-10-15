@@ -6,11 +6,11 @@ use App\Entity\Eleve;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Validator\Constraints as Assert;
 
 class EleveType extends AbstractType
 {
@@ -36,10 +36,33 @@ class EleveType extends AbstractType
                 'expanded' => true, // Affiche comme boutons radio
                 'multiple' => false, // Une seule sélection possible
             ])
-            ->add('telephone_portable')
-            ->add('telephone_domicile')
-            ->add('telephone_professionnel')
-            ->add('email', EmailType::class,['label' => 'E-Mail', 'required' => true])
+            ->add('telephone_portable', TelType::class, [
+                'label' => 'Téléphone portable',
+                'required' => true,
+                'error_bubbling' => false,
+            ])
+            ->add('telephone_domicile', TelType::class, [
+                'label' => 'Téléphone domicile',
+                'required' => false,
+                'error_bubbling' => false,
+            ])
+            ->add('telephone_professionnel', TelType::class, [
+                'label' => 'Téléphone professionnel',
+                'required' => false,
+                'error_bubbling' => false,
+            ])
+            ->add('email', EmailType::class,[
+                'label' => 'E-Mail', 
+                'required' => true,
+                'constraints' => [
+                    new Assert\NotBlank([
+                        'message' => 'L\'email est obligatoire',
+                    ]),
+                    new Assert\Email([
+                        'message' => 'L\'email {{ value }} n\'est pas valide',
+                    ]),
+                ],
+            ])
         ;
     }
 

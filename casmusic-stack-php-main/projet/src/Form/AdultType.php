@@ -24,13 +24,45 @@ class AdultType extends AbstractType
             // ->add('statut')
             ->add('eleve', \App\Form\EleveType::class)
             ->add('numero_contrat_assurance')
-            ->add('coefficient_familial')
-            ->add('discipline_souhaitee')
+            ->add('coefficient_familial', ChoiceType::class, [
+                'choices'  => [
+                    'Coeff 1' => 'coeff1',
+                    'Coeff 2' => 'coeff2',
+                    'Coeff 3' => 'coeff3',
+                ],
+                'label' => 'Coefficient Familial',
+                'expanded' => true, // Affiche comme boutons radio
+                'multiple' => false, // Une seule sélection possible
+            ])
+            ->add('discipline_souhaitee', ChoiceType::class, [
+                'choices' => [
+                    'Chant' => 'chant',
+                    'Clarinette' => 'clarinette',
+                    'Clavecin' => 'clavecin',
+                    'Flûte à bec' => 'flute_bec',
+                    'Flûte traversière' => 'flute_traversiere',
+                    'Guitare' => 'guitare',
+                    'Guitare jazz' => 'guitare_jazz',
+                    'Jazz' => 'jazz',
+                    'Musiques actuelles' => 'musiques_actuelles',
+                    'Percussions' => 'percussions',
+                    'Piano' => 'piano',
+                    'Saxophone' => 'saxophone',
+                    'Trombone' => 'trombone',
+                    'Trompette' => 'trompette',
+                    'Tuba' => 'tuba',
+                    'Violon' => 'violon',
+                    'Alto' => 'alto',
+                    'Violoncelle' => 'violoncelle',
+                    'Contrebasse' => 'contrebasse',
+                ],
+                'label' => 'Discipline souhaitée',
+                'placeholder' => 'Sélectionnez une discipline',
+                'required' => true,
+            ])
             ->add('type_cours', ChoiceType::class, [
                 'choices'  => [
                     'Individuel' => 'individuel',
-                    'Collectif' => 'collectif',
-                    'Atelier' => 'atelier',
                 ],
                 'label' => 'Type de cours',
             ])

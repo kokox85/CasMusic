@@ -1,42 +1,41 @@
 <!DOCTYPE html>
 <html lang="fr">
-
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Cas musique{% endblock %}</title>
-        {% block stylesheets %}
-            <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-        {% endblock %}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% block javascripts %}{% endblock %}
+        {% block stylesheets %}{% endblock %}
     </head>
 
-
-
     <body>
-        <header>
-            <img src="https://www.milleetunenotes.com/assets/school_logo_2-Csfx7vD2.png" alt="logo école" id="logo-ecole">
-            <div class="header-content">
-                <h1>La musique est bonne</h1>
-                <nav role="navigation">
-                    <a href="{{ path('app_home') }}">Accueil</a>
-                    <a href="{{ path('app_enseignements') }}">Enseignements</a>
-                </nav>
-            </div>
+    <header>
+        <img src="https://www.milleetunenotes.com/assets/school_logo_2-Csfx7vD2.png" alt="logo école" id="logo-ecole">
+        <div class="header-content">
+            <h1>La musique est bonne</h1>
+            <nav role="navigation">
+                <a href="{{ path('app_home') }}">Accueil</a>
+                <a href="{{ path('app_enseignements') }}">Enseignements</a>
+                <a href="{{ path('app_choix_age_enseignement') }}">Préinscription</a>
+            </nav>
+        </div>
 
-            {% block header %}{% endblock %}
-        </header>
-
-
+        {% block header %}{% endblock %}
+    </header>
 
     <main>
-            {% block body %}{% endblock %}
-        </main>
+        {% block body %}{% endblock %}
+    </main>
 
+    <footer>
+        <p>école de musique de Puilboreau, Mille et Une Notes</p>
+        <small>
+            Domaine Culturel de la Tourtillière 17138 Puilboreau -
+            Téléphone : 05 46 68 86 21 - E-mail: ecoledemusiquepuilboreau@orange.fr
+        </small>
 
-
-
+        {% block footer %}{% endblock %}
+    </footer>
     </body>
 </html>

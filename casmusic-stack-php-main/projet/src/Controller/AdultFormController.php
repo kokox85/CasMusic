@@ -35,6 +35,8 @@ final class AdultFormController extends AbstractController
             $entityManager->flush();
             return $this->redirectToRoute('app_home');
         }
+
+        // Affiche le formulaire (avec les erreurs si invalide)
         return $this->render('casmusic_controller/formAdult.html.twig', [
             'form' => $form->createView(),
         ]);

@@ -7,6 +7,8 @@ use App\Repository\InscriptionRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use App\Form\ResponsableLegalType;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 
 
@@ -46,7 +48,9 @@ class Inscription
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $date_creation = null;
 
-    #[ORM\ManyToOne(targetEntity: Eleve::class, cascade: ['persist'])]
+    #[ORM\ManyToOne(inversedBy: 'inscriptions')]
+    #[Assert\Valid]
+    #[ORM\JoinColumn(nullable: false)]
     private ?Eleve $eleve = null;
 
     #[ORM\ManyToOne(targetEntity: ResponsableLegal::class, cascade: ['persist'])]
