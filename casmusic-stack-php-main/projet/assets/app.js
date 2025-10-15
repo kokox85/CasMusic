@@ -1,5 +1,6 @@
 import './bootstrap.js';
 import './enseignements.js';
+import './rechercher_preinscription.js';
 
 /*
  * Welcome to your app's main JavaScript file!
