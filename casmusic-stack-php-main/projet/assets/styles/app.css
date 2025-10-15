@@ -33,20 +33,40 @@ header {
     flex-direction: column;    /* titre au-dessus, nav en-dessous */
 }
 
+.zoom img {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    -webkit-transition: .3s ease-in-out;
+    transition: .3s ease-in-out;
+}
+.zoom:hover img {
+    -webkit-transform: scale(1.3);
+    transform: scale(1.3);
+}
+
 /* Footer */
 footer {
     background: #fff2ce;      /* gris foncé */
     color: #fff;
     text-align: center;
-    padding: 1rem;
-    font-size: 0.9rem;
+    padding: 0.5rem;
+    font-size: 1.2rem;
     bottom: 0;
     width: 100%;
+
+
+}
+
+footer p{
+    color: white;
+    margin-bottom: 1rem;
+
 }
 
 /* ====== NAVIGATION ====== */
 nav {
     margin-top: 1rem;
+
 }
 
 nav a {
